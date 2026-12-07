@@ -1,0 +1,1818 @@
+/* ==============================================
+   CONFIGURAÇÕES GERAIS
+   ============================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+:root {
+    --detail-image-width: min(52vw, 570px);
+    --detail-image-height: 84vh;
+    --detail-image-top: 40vh;
+    --return-wipe-color: #e6d8cc;
+}
+
+
+/* ==============================================
+   FONTE ORGANIC GRAIN
+   ============================================== */
+
+@font-face {
+    font-family: "Organic Grain NUA";
+    src: url("fonts/OrganicGrain-Regular.otf") format("opentype");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+
+/* ==============================================
+   TRANSIÇÃO ENTRE PÁGINAS
+   ============================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    @view-transition {
+        navigation: auto;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation: none;
+    }
+
+    :root:active-view-transition-type(nua-return)::view-transition-old(root) {
+        opacity: 1;
+        animation: none;
+    }
+
+    :root:active-view-transition-type(nua-return)::view-transition-new(root) {
+        opacity: 1;
+
+        animation:
+            nuaNativeHomeReturn 1.15s
+            cubic-bezier(.76, 0, .24, 1) both;
+
+        box-shadow:
+            0 -14vh 0 0 var(--return-wipe-color);
+    }
+}
+
+@keyframes nuaNativeHomeReturn {
+
+    from {
+        transform: translate3d(0, 100%, 0);
+    }
+
+    to {
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+
+/* ==============================================
+   BODY
+   ============================================== */
+
+body {
+    background: #fff;
+    color: #000;
+
+    font-family: Arial, sans-serif;
+
+    overflow-x: hidden;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/* ==============================================
+   CABEÇALHO
+   ============================================== */
+
+.header {
+    width: 100%;
+    height: 76px;
+
+    border-bottom: 1px solid #222;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 30px;
+
+    background: #fff;
+
+    position: relative;
+    z-index: 20;
+}
+
+
+/* LOGO SUPERIOR ESQUERDA */
+
+.mini-logo {
+    display: block;
+
+    flex: 0 0 120px;
+
+    width: 120px;
+    height: 56px;
+
+    font-size: 0;
+    line-height: 0;
+
+    text-decoration: none;
+
+    background:
+        url("imagens/nualogo.png")
+        left center / 60% auto no-repeat;
+}
+
+
+/* MENU */
+
+.menu {
+    display: flex;
+    gap: 45px;
+
+    margin-left: auto;
+}
+
+.menu a {
+    color: #000;
+
+    text-decoration: none;
+
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: .03em;
+}
+
+.menu a:hover {
+    opacity: .55;
+}
+
+
+/* MENU HAMBÚRGUER */
+
+.hamburger {
+    display: none;
+
+    width: 30px;
+    height: 30px;
+
+    border: 0;
+    background: transparent;
+
+    cursor: pointer;
+
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+}
+
+.hamburger span {
+    width: 24px;
+    height: 1px;
+
+    background: #000;
+
+    transition: transform .25s ease;
+}
+
+.hamburger[aria-expanded="true"] span:first-child {
+    transform: translateY(4px) rotate(45deg);
+}
+
+.hamburger[aria-expanded="true"] span:last-child {
+    transform: translateY(-4px) rotate(-45deg);
+}
+
+
+/* ==============================================
+   TELA INICIAL
+   ============================================== */
+
+.inicio {
+    min-height: max(550px, calc(100vh - 76px));
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+}
+
+.logo-principal {
+    text-align: center;
+    margin-top: -40px;
+}
+
+.logo-principal img {
+    width: clamp(250px, 35vw, 430px);
+    height: auto;
+
+    display: block;
+    margin: 0 auto;
+
+    object-fit: contain;
+}
+
+.logo-principal p {
+    font-size: 20px;
+    letter-spacing: 12px;
+
+    margin-top: 20px;
+    padding-left: 12px;
+}
+
+
+/* INDICADOR DE SCROLL */
+
+.scroll-indicator {
+    color: inherit;
+    text-decoration: none;
+
+    position: absolute;
+    bottom: 35px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 10px;
+
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.scroll-indicator span {
+    font-size: 22px;
+
+    animation: arrowMove 1.5s infinite;
+}
+
+@keyframes arrowMove {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(8px);
+    }
+}
+
+
+/* ==============================================
+   SEÇÃO DE PRODUTOS
+   ============================================== */
+
+.produtos {
+    min-height: 100vh;
+
+    padding: 70px 0 40px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background: #faf8f5;
+}
+
+.titulo-produtos {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.product-stage {
+    width: 100%;
+
+    height: min(78vh, 740px);
+    min-height: 560px;
+
+    position: relative;
+}
+
+
+/* ==============================================
+   EMBALAGENS
+   ============================================== */
+
+.product {
+    position: absolute;
+
+    left: 50%;
+    top: 51%;
+
+    width: clamp(210px, 24vw, 340px);
+    height: clamp(370px, 42vw, 540px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transform-origin: center;
+
+    opacity: 0;
+    filter: blur(6px);
+
+    pointer-events: none;
+
+    transition:
+        transform .85s cubic-bezier(.2, .75, .2, 1),
+        opacity .85s ease,
+        filter .85s ease;
+}
+
+.product-atma,
+.product-holos,
+.product-philia {
+    pointer-events: auto;
+}
+
+.product img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    filter:
+        drop-shadow(0 12px 12px rgb(0 0 0 / 8%))
+        drop-shadow(0 28px 25px rgb(0 0 0 / 7%));
+
+    animation:
+        productFloat 6s ease-in-out infinite;
+
+    transform-origin: center;
+}
+
+
+/* FLUTUAÇÃO SUAVE */
+
+@keyframes productFloat {
+
+    0%,
+    100% {
+        transform:
+            translate3d(0, 0, 0)
+            rotate(-1deg);
+    }
+
+    50% {
+        transform:
+            translate3d(6px, -18px, 0)
+            rotate(1deg);
+    }
+}
+
+.product:nth-of-type(1) img {
+    animation-duration: 6.5s;
+    animation-delay: -1s;
+}
+
+.product:nth-of-type(2) img {
+    animation-duration: 5.3s;
+    animation-delay: -2.4s;
+}
+
+.product:nth-of-type(3) img {
+    animation-duration: 7.2s;
+    animation-delay: -3s;
+}
+
+.product:nth-of-type(4) img {
+    animation-duration: 5.8s;
+    animation-delay: -1.8s;
+}
+
+.product:nth-of-type(5) img {
+    animation-duration: 6.8s;
+    animation-delay: -4s;
+}
+
+
+/* ==============================================
+   HOVER DOS PRODUTOS
+   ============================================== */
+
+.product-media-link {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    position: relative;
+
+    cursor: pointer;
+    pointer-events: auto;
+
+    transform:
+        translate3d(
+            var(--hover-x, 0px),
+            var(--hover-y, 0px),
+            0
+        )
+        scale(var(--hover-scale, 1));
+
+    transition:
+        transform .35s cubic-bezier(.18, .8, .25, 1);
+
+    will-change: transform;
+}
+
+.product-media-link:focus-visible {
+    outline: 2px solid #000;
+    outline-offset: 4px;
+}
+
+
+/* ETIQUETA SAIBA MAIS */
+
+.product-hover-label {
+    position: fixed;
+
+    left: 0;
+    top: 0;
+
+    z-index: 100;
+
+    padding: 9px 15px;
+
+    border-radius: 999px;
+
+    background: #fff;
+
+    box-shadow:
+        0 7px 23px rgb(0 0 0 / 12%);
+
+    color: #111;
+
+    font: 700 10px/1 Arial, sans-serif;
+
+    letter-spacing: 1px;
+
+    white-space: nowrap;
+    pointer-events: none;
+
+    opacity: 0;
+
+    transform: scale(.92);
+    transform-origin: left center;
+
+    transition:
+        opacity .28s ease,
+        transform .28s ease;
+}
+
+.product-hover-label::before {
+    content: "◆";
+
+    color: #b27b70;
+
+    margin-right: 8px;
+    font-size: 8px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    .product-media-link.is-hovering {
+        --hover-scale: 1.09;
+    }
+}
+
+.product-hover-label.is-visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+
+/* ==============================================
+   NOMES DOS PRODUTOS
+   ============================================== */
+
+.product-name {
+    position: absolute;
+
+    bottom: -36px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    margin: 0;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    letter-spacing: 2px;
+    white-space: nowrap;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity .4s ease;
+}
+
+.product-center .product-name {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* ==============================================
+   TRANSIÇÃO AO CLICAR NO PRODUTO
+   ============================================== */
+
+.atma-transition-curtain {
+    position: fixed;
+    inset: 0;
+
+    z-index: 9999;
+
+    overflow: hidden;
+    pointer-events: all;
+}
+
+.atma-transition-curtain::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: #faf8f5;
+
+    opacity: 0;
+
+    transition: opacity .9s ease;
+}
+
+.atma-transition-curtain.is-active::before {
+    opacity: 1;
+}
+
+
+/* ==============================================
+   TRANSIÇÃO DE VOLTA À HOME
+   ============================================== */
+
+.return-wipe {
+    position: fixed;
+    inset: 0;
+
+    z-index: 9999;
+
+    background: var(--return-wipe-color);
+
+    border-top:
+        1px solid rgb(90 60 46 / 12%);
+
+    transform: translate3d(0, 101%, 0);
+
+    pointer-events: all;
+
+    transition:
+        transform .85s cubic-bezier(.76, 0, .24, 1);
+
+    will-change: transform;
+}
+
+.return-wipe.is-covering {
+    transform: translate3d(0, 0, 0);
+}
+
+html.wipe-arrival::after {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    z-index: 9999;
+
+    background: var(--return-wipe-color);
+
+    border-bottom:
+        1px solid rgb(90 60 46 / 12%);
+
+    transform: translate3d(0, 0, 0);
+
+    transition:
+        transform .9s cubic-bezier(.76, 0, .24, 1);
+
+    pointer-events: all;
+
+    will-change: transform;
+}
+
+html.wipe-arrival.wipe-reveal::after {
+    transform: translate3d(0, -101%, 0);
+}
+
+
+/* ==============================================
+   PRODUTO DURANTE A TRANSIÇÃO
+   ============================================== */
+
+.atma-transition-product {
+    position: fixed;
+
+    z-index: 2;
+
+    margin: 0;
+
+    pointer-events: none;
+
+    will-change:
+        left,
+        top,
+        width,
+        height,
+        transform,
+        opacity,
+        filter;
+}
+
+.atma-transition-product .product-media-link {
+    pointer-events: none;
+
+    will-change: transform;
+}
+
+.atma-transition-product img {
+    animation: none !important;
+
+    will-change: transform;
+}
+
+
+/* POSIÇÃO FINAL DA EMBALAGEM */
+
+.detail-transition-target {
+    position: fixed;
+
+    left: 50vw;
+    top: var(--detail-image-top);
+
+    width: var(--detail-image-width);
+    height: var(--detail-image-height);
+
+    transform: translateX(-50%);
+
+    visibility: hidden;
+    pointer-events: none;
+}
+
+
+/* ==============================================
+   POSIÇÕES DO CARROSSEL
+   ============================================== */
+
+/* PRODUTO CENTRAL */
+
+.product-center {
+    transform:
+        translate(-50%, -50%)
+        rotate(2deg)
+        scale(1.15);
+
+    opacity: 1;
+    filter: blur(0);
+
+    z-index: 5;
+}
+
+
+/* PRODUTO ESQUERDO */
+
+.product-left {
+    transform:
+        translate(calc(-50% - 23vw), -54%)
+        rotate(-15deg)
+        scale(.88);
+
+    opacity: .80;
+    filter: blur(1.3px);
+
+    z-index: 4;
+}
+
+
+/* PRODUTO DIREITO */
+
+.product-right {
+    transform:
+        translate(calc(-50% + 23vw), -46%)
+        rotate(13deg)
+        scale(.86);
+
+    opacity: .80;
+    filter: blur(1.3px);
+
+    z-index: 4;
+}
+
+
+/* PRODUTO MAIS À ESQUERDA */
+
+.product-far-left {
+    transform:
+        translate(calc(-50% - 44vw), -48%)
+        rotate(17deg)
+        scale(.72);
+
+    opacity: .52;
+    filter: blur(3px);
+
+    z-index: 2;
+}
+
+
+/* PRODUTO MAIS À DIREITA */
+
+.product-far-right {
+    transform:
+        translate(calc(-50% + 44vw), -55%)
+        rotate(-13deg)
+        scale(.72);
+
+    opacity: .52;
+    filter: blur(3px);
+
+    z-index: 2;
+}
+
+
+/* ==============================================
+   SETAS DO CARROSSEL
+   ============================================== */
+
+.arrow {
+    position: absolute;
+
+    top: 50%;
+    transform: translateY(-50%);
+
+    z-index: 10;
+
+    width: 46px;
+    height: 46px;
+
+    border:
+        1px solid rgb(0 0 0 / 23%);
+
+    border-radius: 50%;
+
+    background:
+        rgb(255 255 255 / 85%);
+
+    font-size: 25px;
+    font-weight: 200;
+
+    color: #000;
+    cursor: pointer;
+
+    transition:
+        background .25s ease,
+        opacity .25s ease;
+}
+
+.arrow:hover {
+    background: #fff;
+    opacity: .65;
+}
+
+.arrow-left {
+    left: 3%;
+}
+
+.arrow-right {
+    right: 3%;
+}
+
+
+/* ==============================================
+   SOBRE E CONTATO
+   ============================================== */
+
+.sobre,
+.contato {
+    min-height: 70vh;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 25px;
+
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.sobre p,
+.contato p {
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.sobre h2,
+.contato h2 {
+    font-family: Georgia, serif;
+
+    font-size:
+        clamp(30px, 6vw, 65px);
+
+    font-weight: normal;
+}
+
+
+/* ==============================================
+   RESPONSIVIDADE PARA CELULAR
+   ============================================== */
+
+@media (max-width: 700px) {
+
+    .header {
+        padding: 0 18px;
+    }
+
+    .mini-logo {
+        flex-basis: 98px;
+        width: 98px;
+        height: 48px;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .menu {
+        display: none;
+
+        position: absolute;
+
+        top: 76px;
+        left: 0;
+        right: 0;
+
+        margin: 0;
+        padding: 25px;
+
+        background: #fff;
+
+        border-bottom: 1px solid #222;
+
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .menu.menu-open {
+        display: flex;
+    }
+
+    .menu a {
+        font-size: 12px;
+    }
+
+    .logo-principal img {
+        width: min(65vw, 300px);
+    }
+
+    .produtos {
+        padding: 60px 0 15px;
+    }
+
+    .product-stage {
+        height: 500px;
+        min-height: 0;
+    }
+
+    .product {
+        width: 185px;
+        height: 325px;
+    }
+
+    .product-center {
+        transform:
+            translate(-50%, -50%)
+            rotate(2deg)
+            scale(1.02);
+    }
+
+    .product-left {
+        transform:
+            translate(calc(-50% - 32vw), -55%)
+            rotate(-16deg)
+            scale(.68);
+    }
+
+    .product-right {
+        transform:
+            translate(calc(-50% + 32vw), -45%)
+            rotate(15deg)
+            scale(.68);
+    }
+
+    .product-far-left {
+        transform:
+            translate(calc(-50% - 59vw), -48%)
+            rotate(16deg)
+            scale(.48);
+    }
+
+    .product-far-right {
+        transform:
+            translate(calc(-50% + 59vw), -55%)
+            rotate(-14deg)
+            scale(.48);
+    }
+
+    .arrow {
+        width: 34px;
+        height: 34px;
+
+        font-size: 20px;
+    }
+
+    .arrow-left {
+        left: 2%;
+    }
+
+    .arrow-right {
+        right: 2%;
+    }
+}
+
+
+/* ==============================================
+   ACESSIBILIDADE
+   ============================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .scroll-indicator span,
+    .product img {
+        animation: none;
+    }
+
+    .product,
+    .arrow,
+    .hamburger span,
+    .atma-copy,
+    .product-media-link,
+    .product-hover-label {
+        transition: none;
+    }
+}
+
+
+/* ==============================================
+   PÁGINAS DAS LINHAS
+   ============================================== */
+
+body.atma-page {
+    background: #faf8f5;
+}
+
+
+/* CABEÇALHO DA PÁGINA DO PRODUTO */
+
+.atma-header {
+    height: 76px;
+
+    padding: 0 30px;
+
+    position: fixed;
+    inset: 0 0 auto 0;
+
+    z-index: 30;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: #faf8f5;
+}
+
+.atma-back {
+    color: #000;
+
+    text-decoration: none;
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+
+/* ÁREA DA EXPERIÊNCIA */
+
+.atma-experience {
+    position: relative;
+    min-height: 330vh;
+}
+
+
+/* IMAGEM DO PRODUTO */
+
+.atma-sticky-product {
+    position: relative;
+
+    top: auto;
+    height: 100vh;
+
+    z-index: 3;
+
+    overflow: visible;
+    pointer-events: none;
+}
+
+.atma-sticky-product img {
+    position: absolute;
+
+    left: 50vw;
+    top: var(--detail-image-top);
+
+    width: var(--detail-image-width);
+    height: var(--detail-image-height);
+
+    transform: translateX(-50%);
+
+    object-fit: contain;
+
+    filter:
+        drop-shadow(
+            0 25px 24px rgb(0 0 0 / 12%)
+        );
+}
+
+
+/* PAINÉIS DE CONTEÚDO */
+
+.atma-story-panels {
+    position: relative;
+
+    z-index: 2;
+
+    margin-top: -100vh;
+}
+
+.atma-panel {
+    position: relative;
+
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+
+    padding: 16vh 8vw 6vh;
+}
+
+
+/* ==============================================
+   TÍTULOS DAS LINHAS — ORGANIC GRAIN ITÁLICO
+   ============================================== */
+
+.atma-panel-intro {
+    flex-direction: column;
+
+    justify-content: flex-start;
+
+    text-align: center;
+
+    padding-top: 19vh;
+
+    z-index: 1;
+}
+
+.atma-panel-intro h1 {
+    margin: 4vh 0 0;
+
+    font-family:
+        "Organic Grain NUA",
+        Georgia,
+        serif;
+
+    font-size:
+        clamp(90px, 20vw, 300px);
+
+    font-weight: 400;
+    font-style: italic;
+
+    font-synthesis: style;
+
+    letter-spacing: -.07em;
+
+    line-height: .9;
+}
+
+
+/* ==============================================
+   ANIMAÇÃO DOS NOMES DAS LINHAS
+   ============================================== */
+
+.atma-panel-intro h1.letter-reveal {
+    display: flex;
+
+    justify-content: center;
+    align-items: baseline;
+
+    white-space: nowrap;
+
+    font-family:
+        "Organic Grain NUA",
+        Georgia,
+        serif;
+
+    font-weight: 400;
+    font-style: italic;
+
+    font-synthesis: style;
+}
+
+
+/* ==============================================
+   CORREÇÃO DO CORTE NAS LETRAS EM ITÁLICO
+   ============================================== */
+
+/*
+   A máscara mantém a animação das letras
+   subindo de baixo para cima.
+
+   O espaço extra nas laterais impede que
+   as partes inclinadas sejam cortadas.
+
+   As margens negativas compensam esse
+   espaço para não separar as letras.
+*/
+
+.letter-reveal .letter-mask {
+    display: inline-block;
+
+    vertical-align: bottom;
+
+    overflow: hidden;
+
+    line-height: 1.05;
+
+    /* Espaço superior */
+
+    padding-top: .14em;
+    margin-top: -.14em;
+
+    /* Espaço nas laterais */
+
+    padding-left: .28em;
+    padding-right: .28em;
+
+    /* Compensação das margens */
+
+    margin-left: -.28em;
+    margin-right: -.28em;
+
+    /* Espaço inferior */
+
+    padding-bottom: .08em;
+    margin-bottom: -.08em;
+}
+
+
+/* CADA LETRA */
+
+.letter-reveal .letter {
+    display: inline-block;
+
+    opacity: 0;
+
+    transform:
+        translate3d(0, 110%, 0);
+
+    animation:
+        letterRise .9s
+        cubic-bezier(.2, .8, .2, 1)
+        both;
+
+    will-change:
+        transform,
+        opacity;
+}
+
+
+/* ANIMAÇÃO DE SUBIDA E FADE */
+
+@keyframes letterRise {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            translate3d(0, 110%, 0);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            translate3d(0, 0, 0);
+    }
+}
+
+
+/* ==============================================
+   TEXTOS COMPLEMENTARES
+   ============================================== */
+
+.atma-eyebrow,
+.atma-scroll-tip {
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.atma-scroll-tip {
+    position: absolute;
+
+    bottom: 6vh;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    white-space: nowrap;
+}
+
+
+/* ==============================================
+   PAINÉIS LATERAIS
+   ============================================== */
+
+.atma-panel-left {
+    justify-content: flex-start;
+}
+
+.atma-panel-right {
+    justify-content: flex-end;
+}
+
+
+/* TEXTOS SOBRE OS PRODUTOS */
+
+.atma-copy {
+    max-width:
+        min(30vw, 380px);
+
+    background:
+        rgb(250 248 245 / 88%);
+
+    padding: 20px;
+}
+
+.atma-copy h2 {
+    margin: 20px 0;
+
+    font-family: Georgia, serif;
+
+    font-size:
+        clamp(30px, 4.3vw, 68px);
+
+    font-weight: normal;
+
+    line-height: 1.1;
+}
+
+.atma-copy > p:last-child {
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* ANIMAÇÃO DOS TEXTOS */
+
+.atma-copy.before-reveal {
+    opacity: 0;
+
+    transform: translateY(50px);
+
+    transition:
+        opacity .8s ease,
+        transform .8s ease;
+}
+
+.atma-copy.before-reveal.is-visible {
+    opacity: 1;
+
+    transform: none;
+}
+
+
+/* ==============================================
+   FINAL DA PÁGINA DO PRODUTO
+   ============================================== */
+
+.atma-ending {
+    position: relative;
+
+    z-index: 5;
+
+    min-height: 85vh;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 25px;
+
+    padding: 40px 20px;
+
+    text-align: center;
+
+    background: #fff;
+}
+
+.atma-ending p,
+.atma-ending a {
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.atma-ending h2 {
+    font-family: Georgia, serif;
+
+    font-size:
+        clamp(30px, 6vw, 65px);
+
+    font-weight: normal;
+}
+
+.atma-ending a {
+    color: #000;
+
+    text-decoration: none;
+
+    border-bottom: 1px solid;
+
+    padding-bottom: 6px;
+}
+
+
+/* ==============================================
+   PÁGINAS DOS PRODUTOS NO CELULAR
+   ============================================== */
+
+@media (max-width: 700px) {
+
+    :root {
+        --detail-image-width: min(88vw, 440px);
+    }
+
+    .atma-header {
+        padding: 0 18px;
+    }
+
+    .atma-back {
+        font-size: 9px;
+    }
+
+    .atma-panel-intro {
+        padding-top: 24vh;
+    }
+
+    /*
+       Títulos menores no celular
+       para não ultrapassar a largura da tela.
+    */
+
+    .atma-panel-intro h1 {
+        font-size:
+            clamp(46px, 18vw, 95px);
+    }
+
+    .atma-panel-left,
+    .atma-panel-right {
+        align-items: flex-start;
+        justify-content: center;
+
+        padding-top: 18vh;
+    }
+
+    .atma-copy {
+        max-width: 88vw;
+        padding: 16px;
+    }
+
+    .atma-copy h2 {
+        font-size:
+            clamp(32px, 9vw, 48px);
+    }
+}
+
+
+/* ==============================================
+   REDUÇÃO DE MOVIMENTO
+   ============================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .atma-copy.before-reveal {
+        opacity: 1;
+
+        transform: none;
+
+        transition: none;
+    }
+
+    .atma-transition-curtain::before,
+    .atma-transition-product {
+        transition: none;
+    }
+
+    .return-wipe,
+    html.wipe-arrival::after {
+        transition: none;
+    }
+
+    .letter-reveal .letter {
+        animation: none;
+
+        opacity: 1;
+        transform: none;
+    }
+}
+
+
+/* ==============================================
+   PHILIA — EMBALAGEM E BRILHO
+   ============================================== */
+
+.philia-package {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    animation:
+        productFloat 6.5s
+        ease-in-out infinite;
+
+    filter:
+        drop-shadow(
+            0 14px 15px rgb(0 0 0 / 8%)
+        );
+}
+
+.product .philia-package > img,
+.atma-sticky-product .philia-package > img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    animation: none !important;
+
+    filter: none;
+    transform: none;
+}
+
+
+/* ==============================================
+   BRILHO SOBRE A EMBALAGEM
+   ============================================== */
+
+.philia-shine::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+
+    opacity: 0;
+
+    background: linear-gradient(
+        108deg,
+        transparent 35%,
+        rgba(255, 255, 255, 0) 43%,
+        rgba(255, 255, 255, .46) 50%,
+        rgba(255, 255, 255, 0) 57%,
+        transparent 65%
+    );
+
+    background-size: 280% 100%;
+    background-position: 130% 0;
+
+    -webkit-mask-image:
+        url("imagens/philiamockup.png");
+
+    mask-image:
+        url("imagens/philiamockup.png");
+
+    -webkit-mask-size: contain;
+    mask-size: contain;
+
+    -webkit-mask-position: center;
+    mask-position: center;
+
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+
+    transition: opacity .3s ease;
+}
+
+.product-media-link:hover .philia-shine::after,
+.product-media-link.is-hovering .philia-shine::after {
+    opacity: .75;
+
+    animation:
+        philiaShinePass 1.35s ease-out both;
+}
+
+@keyframes philiaShinePass {
+
+    from {
+        background-position: 130% 0;
+    }
+
+    to {
+        background-position: -80% 0;
+    }
+}
+
+
+/* ==============================================
+   EMBALAGEM PHILIA NA PÁGINA INTERNA
+   ============================================== */
+
+.atma-sticky-product .philia-package-detail {
+    position: absolute;
+
+    left: 50vw;
+    top: var(--detail-image-top);
+
+    width: var(--detail-image-width);
+    height: var(--detail-image-height);
+
+    transform: translateX(-50%);
+
+    animation: none;
+
+    filter:
+        drop-shadow(
+            0 25px 24px rgb(0 0 0 / 12%)
+        );
+}
+
+.atma-sticky-product .philia-package-detail > img {
+    position: static;
+
+    left: auto;
+    top: auto;
+
+    width: 100%;
+    height: 100%;
+
+    transform: none;
+    filter: none;
+}
+
+
+/* ==============================================
+   OUTRAS LINHAS
+   ============================================== */
+
+.product-solara,
+.product-syna,
+.product-sporos {
+    pointer-events: auto;
+}
+
+
+/* ==============================================
+   IMAGEM SUBSTITUTA
+   ============================================== */
+
+.product-image-fallback {
+    display: none;
+
+    position: absolute;
+    inset: 0;
+
+    align-items: center;
+    justify-content: center;
+
+    font:
+        normal clamp(29px, 3vw, 47px)/1
+        Georgia, serif;
+
+    letter-spacing: .05em;
+
+    color: #685c54;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f0e8e0,
+            #e1d5c8
+        );
+
+    border-radius:
+        45% 45% 20% 20% /
+        11% 11% 7% 7%;
+
+    box-shadow:
+        inset -25px 0 30px rgb(0 0 0 / 4%);
+}
+
+.product.image-missing .product-image-fallback {
+    display: flex;
+}
+
+.product.image-missing .product-media-link > img {
+    visibility: hidden;
+}
+
+
+/* ==============================================
+   IMAGEM SUBSTITUTA NAS PÁGINAS INTERNAS
+   ============================================== */
+
+.line-detail-fallback {
+    display: none;
+
+    position: absolute;
+
+    left: 50vw;
+    top: var(--detail-image-top);
+
+    width: var(--detail-image-width);
+    height: var(--detail-image-height);
+
+    transform: translateX(-50%);
+
+    align-items: center;
+    justify-content: center;
+
+    font:
+        normal clamp(48px, 7vw, 100px)/1
+        Georgia, serif;
+
+    color: #736358;
+
+    letter-spacing: -.04em;
+}
+
+.atma-sticky-product.image-missing .line-detail-img {
+    display: none;
+}
+
+.atma-sticky-product.image-missing .line-detail-fallback {
+    display: flex;
+}
+
+
+/* ==============================================
+   AJUSTES DAS TRANSIÇÕES PHILIA
+   ============================================== */
+
+.atma-transition-product .philia-package {
+    animation: none !important;
+}
+
+.atma-transition-product .philia-shine::after {
+    display: none;
+}
+
+.atma-transition-curtain.is-active
+.atma-transition-product
+.philia-package {
+    transform: none !important;
+
+    transition:
+        transform 1.3s
+        cubic-bezier(.22, 1, .36, 1) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .philia-package {
+        animation: none;
+    }
+
+    .philia-shine::after {
+        display: none;
+    }
+}
+
+
+/* ==============================================
+   EXPERIÊNCIA PERSONALIZADA
+   ============================================== */
+
+.nua-profile-invite {
+    background: #eee1da;
+
+    display: flex;
+
+    align-items: flex-end;
+    justify-content: space-between;
+
+    gap: 30px;
+
+    padding:
+        clamp(65px, 10vw, 140px) 8vw;
+}
+
+.nua-profile-invite p {
+    margin: 0 0 22px;
+
+    color: #76515a;
+
+    font-size: 12px;
+    font-weight: bold;
+
+    letter-spacing: .18em;
+}
+
+.nua-profile-invite h2 {
+    margin: 0 0 20px;
+
+    font:
+        normal clamp(42px, 6vw, 92px)/1
+        Georgia, serif;
+
+    letter-spacing: -.05em;
+}
+
+.nua-profile-invite h2 em {
+    color: #8f6868;
+}
+
+.nua-profile-invite span {
+    display: block;
+
+    max-width: 465px;
+
+    color: #665653;
+
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+.nua-profile-invite > a {
+    color: white;
+
+    background: #392c2e;
+
+    border-radius: 100px;
+
+    padding: 16px 25px;
+
+    font-size: 12px;
+    letter-spacing: .08em;
+
+    text-decoration: none;
+    font-weight: bold;
+
+    white-space: nowrap;
+}
+
+.nua-profile-invite > a:hover {
+    background: #76515a;
+}
+
+@media (max-width: 700px) {
+
+    .nua-profile-invite {
+        flex-direction: column;
+        align-items: flex-start;
+
+        padding: 65px 6vw;
+    }
+
+    .nua-profile-invite > a {
+        white-space: normal;
+        text-align: center;
+    }
+}

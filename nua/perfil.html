@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Meu Espaço | NUA CARE</title>
+
+  <link rel="stylesheet" href="perfil.css">
+
+  <style>
+    .account-top-link {
+      color:#76515a;
+      font-size:12px;
+      font-weight:700;
+      text-decoration:none;
+      white-space:nowrap;
+    }
+
+    .profile-welcome {
+      display:flex;
+      align-items:center;
+      gap:20px;
+      padding:22px 26px;
+      background:#fffefd;
+      border:1px solid #e8e1dd;
+      border-radius:17px;
+      box-shadow:0 16px 48px rgb(58 39 37 / 5%);
+    }
+
+    .profile-avatar {
+      flex:0 0 62px;
+      width:62px;
+      height:62px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background:#e9d8d2;
+      color:#76515a;
+      font:32px Georgia,serif;
+    }
+
+    .profile-welcome .eyebrow { margin:0 0 4px; }
+    .profile-welcome h2 { font:normal 24px Georgia,serif; margin:0; }
+
+    .profile-welcome p:not(.eyebrow) {
+      color:#756d69;
+      margin:2px 0 0;
+      font-size:12px;
+      overflow-wrap:anywhere;
+    }
+
+    .profile-welcome .button {
+      margin-left:auto;
+      white-space:nowrap;
+    }
+
+    .settings-grid {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:25px;
+    }
+
+    .settings-panel {
+      padding:26px;
+      border:1px solid #e8e1dd;
+      border-radius:14px;
+      background:#fbf8f6;
+      min-width:0;
+    }
+
+    .settings-panel h3 {
+      margin:0 0 18px;
+      font:normal 26px Georgia,serif;
+    }
+
+    .settings-panel > label:not(.notify-choice) {
+      display:block;
+      margin:12px 0 6px;
+      font-size:12px;
+      font-weight:700;
+    }
+
+    .settings-panel > input {
+      display:block;
+      width:100%;
+      padding:13px 14px;
+      border:1px solid #d8cac4;
+      border-radius:9px;
+      background:white;
+      color:#282322;
+    }
+
+    .settings-panel > input[readonly] {
+      background:#f1eae7;
+      color:#756d69;
+    }
+
+    .settings-panel > small {
+      display:block;
+      margin:11px 0 20px;
+      font-size:11px;
+      color:#756d69;
+    }
+
+    .settings-panel > p {
+      color:#756d69;
+      font-size:13px;
+      margin:-8px 0 18px;
+    }
+
+    .notify-choice {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:15px;
+      padding:13px 0;
+      border-bottom:1px solid #e8e1dd;
+      cursor:pointer;
+    }
+
+    .notify-choice strong {
+      display:block;
+      font-size:13px;
+    }
+
+    .notify-choice small {
+      display:block;
+      color:#756d69;
+      font-size:11px;
+    }
+
+    .notify-choice input {
+      width:19px;
+      height:19px;
+      accent-color:#76515a;
+      flex-shrink:0;
+    }
+
+    .settings-panel .button { margin-top:20px; }
+
+    .account-status {
+      margin:25px 0 15px;
+      color:#76515a;
+      font-size:13px;
+    }
+
+    .account-actions {
+      display:flex;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:20px;
+    }
+
+    .danger { color:#944b53; }
+    .account-settings > .note { margin-top:19px; }
+
+    .activity { margin-top:20px; }
+
+    .activity-header {
+      display:flex;
+      align-items:baseline;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+
+    .activity-header h2 {
+      font:normal 27px Georgia,serif;
+      margin:0;
+    }
+
+    .activity-header small {
+      color:#76515a;
+      font-size:10px;
+      font-weight:bold;
+      letter-spacing:.1em;
+    }
+
+    .activity-list {
+      list-style:none;
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:15px;
+      margin:22px 0 0;
+      padding:0;
+    }
+
+    .activity-list li {
+      border:1px solid #e8e1dd;
+      border-radius:12px;
+      padding:17px;
+      background:#fbf8f6;
+    }
+
+    .activity-list b {
+      display:block;
+      margin-bottom:8px;
+      color:#76515a;
+      font-size:11px;
+      letter-spacing:.07em;
+    }
+
+    .activity-list span {
+      display:block;
+      font-size:13px;
+      color:#5e5350;
+    }
+
+    @media(max-width:950px) {
+      .settings-grid,
+      .activity-list {
+        grid-template-columns:1fr;
+      }
+
+      .profile-welcome {
+        flex-wrap:wrap;
+      }
+
+      .profile-welcome .button {
+        margin-left:0;
+      }
+    }
+
+    @media(max-width:610px) {
+      .account-top-link { display:none; }
+      .profile-welcome { gap:14px; padding:18px; }
+
+      .profile-avatar {
+        width:47px;
+        height:47px;
+        flex-basis:47px;
+        font-size:25px;
+      }
+
+      .profile-welcome .button { width:100%; }
+      .settings-panel { padding:18px; }
+      .account-settings .counter { white-space:normal; }
+    }
+  </style>
+
+  <script src="perfil.js" defer></script>
+</head>
+
+<body>
+
+  <a class="skip" href="#main">Ir para o conteúdo</a>
+
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="NUA CARE, voltar para o início">
+      NUA.<span>CARE</span>
+    </a>
+
+    <nav aria-label="Navegação">
+      <a href="index.html#produtos">Produtos</a>
+      <a href="#rotina">Rotina</a>
+      <a href="#consultas">Consultas</a>
+    </nav>
+
+    <a class="account-top-link" href="#minha-conta">
+      Minha conta
+    </a>
+
+    <span class="demo-tag">PROTÓTIPO INTERATIVO</span>
+  </header>
+
+  <div class="shell">
+
+    <aside class="sidebar" aria-label="Navegação do perfil">
+
+      <p class="eyebrow">MEU ESPAÇO</p>
+
+      <nav>
+        <a href="#main">Visão geral</a>
+        <a href="#rotina">Minha rotina</a>
+        <a href="#minha-pele">Minha pele</a>
+        <a href="#consultas">Consultas</a>
+        <a href="#beneficios">Meu círculo</a>
+        <a href="#reposicao">Continue cuidando</a>
+        <a href="#minha-conta">Minha conta</a>
+      </nav>
+
+      <div class="aside-quote">
+        <span>✳</span>
+        <p>O cuidado também mora na constância.</p>
+        <small>NUA CARE</small>
+      </div>
+
+      <a class="aside-back" href="index.html">Voltar à loja</a>
+    </aside>
+
+    <main class="dashboard" id="main">
+
+      <!-- APRESENTAÇÃO -->
+      <section class="hero" aria-labelledby="hero-title">
+
+        <div class="hero-copy">
+          <p class="eyebrow">NUA / SUA JORNADA</p>
+
+          <h1 id="hero-title">
+            Seu cuidado.<br><em>Seu tempo.</em>
+          </h1>
+
+          <p>
+            Um espaço para acompanhar seus hábitos, observar as
+            necessidades da sua pele e encontrar orientação quando precisar.
+          </p>
+
+          <a class="button button-dark" href="#rotina">
+            Acompanhar meu ritual
+          </a>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <span class="orbit orbit-one"></span>
+          <span class="orbit orbit-two"></span>
+          <span class="hero-n">N.</span>
+          <small>CARE IS A PRACTICE</small>
+        </div>
+
+      </section>
+
+      <!-- BOAS-VINDAS -->
+      <div class="intro">
+        <div>
+          <p class="eyebrow">BOAS-VINDAS</p>
+          <h2>Hoje é um bom dia para cuidar de você.</h2>
+        </div>
+        <span id="today" aria-live="polite"></span>
+      </div>
+
+      <!-- PERFIL PESSOAL -->
+      <section class="profile-welcome" aria-label="Sua conta NUA">
+
+        <div class="profile-avatar" id="profile-avatar"
+             aria-hidden="true">N</div>
+
+        <div>
+          <p class="eyebrow">SEU ESPAÇO PESSOAL</p>
+          <h2>Olá, <span id="welcome-name">você</span>.</h2>
+          <p id="welcome-email">
+            Carregando sua conta de demonstração...
+          </p>
+        </div>
+
+        <a href="#minha-conta" class="button button-outline">
+          Personalizar minha conta
+        </a>
+
+      </section>
+
+      <!-- NOTIFICAÇÕES SIMULADAS -->
+      <section class="card activity" aria-labelledby="activity-title">
+
+        <div class="activity-header">
+          <div>
+            <p class="eyebrow">ACOMPANHAMENTO PERSONALIZADO</p>
+            <h2 id="activity-title">Suas atualizações.</h2>
+          </div>
+          <small>PRÉVIA DE NOTIFICAÇÕES · NÃO ENVIADAS</small>
+        </div>
+
+        <ul class="activity-list"
+            id="activity-list"
+            aria-live="polite"></ul>
+
+      </section>
+
+      <!-- RESUMO -->
+      <section class="overview" aria-label="Resumo da jornada">
+
+        <article class="overview-card overview-progress">
+          <div>
+            <p class="eyebrow">RITUAL DE HOJE</p>
+            <h3>Sua constância</h3>
+            <p>Pequenos gestos, todos os dias.</p>
+          </div>
+
+          <div class="progress-ring"
+               id="progress-ring"
+               style="--progress:0">
+            <strong id="progress-percent">0%</strong>
+            <small>concluído</small>
+          </div>
+        </article>
+
+        <article class="overview-card">
+          <p class="eyebrow">ÚLTIMOS 7 DIAS</p>
+          <h3>Um dia de cada vez.</h3>
+          <div class="week" id="week"></div>
+          <p class="note">Os dias completos ficam marcados aqui.</p>
+        </article>
+
+        <article class="overview-card loyalty-mini">
+          <p class="eyebrow">NUA CÍRCULO</p>
+          <h3>Benefícios que acompanham você.</h3>
+          <p>
+            Um programa de relacionamento para valorizar sua jornada.
+          </p>
+          <a href="#beneficios" class="inline-link">
+            Conhecer o círculo
+          </a>
+        </article>
+
+      </section>
+
+      <!-- ROTINA -->
+      <section class="card routine" id="rotina">
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">SEU RITUAL</p>
+            <h2>Sua rotina de hoje.</h2>
+            <p>
+              Exemplo de uma rotina para visualizar a experiência
+              de acompanhamento.
+            </p>
+          </div>
+
+          <span class="counter" id="routine-counter">
+            0 de 5 etapas
+          </span>
+        </div>
+
+        <div class="progress-track"
+             id="progress-track"
+             role="progressbar"
+             aria-label="Etapas concluídas"
+             aria-valuemin="0"
+             aria-valuemax="5"
+             aria-valuenow="0">
+          <span id="progress-fill"></span>
+        </div>
+
+        <div class="routine-grid">
+
+          <div>
+            <div class="routine-title">
+              <span>☀</span>
+              <div>
+                <p class="eyebrow">MANHÃ</p>
+                <h3>Começar com cuidado</h3>
+              </div>
+            </div>
+
+            <label class="task">
+              <input type="checkbox" data-task="manha-limpeza">
+              <span>
+                <strong>Limpeza suave</strong>
+                <small>Primeira etapa do ritual</small>
+              </span>
+            </label>
+
+            <label class="task">
+              <input type="checkbox" data-task="manha-hidratacao">
+              <span>
+                <strong>Hidratação</strong>
+                <small>Conforme sua rotina orientada</small>
+              </span>
+            </label>
+
+            <label class="task">
+              <input type="checkbox" data-task="manha-protecao">
+              <span>
+                <strong>Proteção solar</strong>
+                <small>Cuidados diários com a pele</small>
+              </span>
+            </label>
+          </div>
+
+          <div>
+            <div class="routine-title">
+              <span>☾</span>
+              <div>
+                <p class="eyebrow">NOITE</p>
+                <h3>Encerrar com atenção</h3>
+              </div>
+            </div>
+
+            <label class="task">
+              <input type="checkbox" data-task="noite-limpeza">
+              <span>
+                <strong>Limpeza da pele</strong>
+                <small>Retirar resíduos do dia</small>
+              </span>
+            </label>
+
+            <label class="task">
+              <input type="checkbox" data-task="noite-hidratacao">
+              <span>
+                <strong>Hidratação noturna</strong>
+                <small>Conforme sua rotina orientada</small>
+              </span>
+            </label>
+          </div>
+
+        </div>
+
+        <div class="routine-end">
+          <p id="routine-message" aria-live="polite">
+            Sua jornada começa com um pequeno passo.
+          </p>
+
+          <button id="reset" class="text-button" type="button">
+            Desmarcar o dia
+          </button>
+        </div>
+
+      </section>
+
+      <!-- MINHA PELE E CONSULTAS -->
+      <div class="two-columns">
+
+        <section class="card skin-card" id="minha-pele">
+
+          <p class="eyebrow">MEU MAPA DE CUIDADOS</p>
+          <h2>Conhecer é cuidar.</h2>
+
+          <p>
+            Reúna percepções fictícias para demonstrar como a
+            experiência pode ser personalizada.
+            Isso não é um diagnóstico.
+          </p>
+
+          <div class="skin-result">
+            <small id="skin-label">AGUARDANDO SUAS ESCOLHAS</small>
+            <h3 id="skin-summary">
+              Seu mapa ainda não foi preenchido
+            </h3>
+            <p id="skin-description">
+              Selecione algumas percepções no protótipo para ver
+              o resultado salvo neste navegador.
+            </p>
+          </div>
+
+          <div class="actions">
+            <button id="edit-skin"
+                    class="button button-outline"
+                    type="button">
+              Atualizar percepções
+            </button>
+
+            <button class="text-button"
+                    data-topic="skin"
+                    type="button">
+              Saiba mais
+            </button>
+          </div>
+
+        </section>
+
+        <section class="card consult-card" id="consultas">
+
+          <p class="eyebrow">ACOMPANHAMENTO</p>
+          <h2>Sua saúde, com apoio.</h2>
+
+          <div class="appointment">
+            <span aria-hidden="true">▦</span>
+            <div>
+              <strong>Nenhuma consulta vinculada</strong>
+              <p>
+                Não há atendimento médico conectado a este protótipo.
+              </p>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="button button-dark"
+                    data-topic="appointment"
+                    type="button">
+              Explorar consultas
+            </button>
+
+            <button class="text-button"
+                    data-topic="specialist"
+                    type="button">
+              Falar com especialista
+            </button>
+          </div>
+
+          <div class="insurance">
+            <div>
+              <small>CONVÊNIO MÉDICO</small>
+              <p>Conecte seu plano de saúde</p>
+            </div>
+
+            <button class="text-button"
+                    data-topic="insurance"
+                    type="button">
+              Como funcionaria?
+            </button>
+          </div>
+
+        </section>
+
+      </div>
+
+      <!-- FIDELIDADE -->
+      <section class="benefits" id="beneficios">
+
+        <div>
+          <p class="eyebrow">NUA CÍRCULO</p>
+          <h2>Cuidado que cria vínculos.</h2>
+
+          <p>
+            Uma proposta de programa de fidelidade com benefícios,
+            conteúdos e experiências para a comunidade NUA.
+          </p>
+
+          <button class="button button-light"
+                  data-topic="loyalty"
+                  type="button">
+            Explorar benefícios
+          </button>
+
+          <small>
+            Conceito demonstrativo, sem pontos ou recompensas reais.
+          </small>
+        </div>
+
+        <div class="benefit-art" aria-hidden="true">
+          <span>NUA.</span>
+          <small>CÍRCULO</small>
+        </div>
+
+      </section>
+
+      <!-- QUANDO O PRODUTO ACABA -->
+      <section class="card" id="reposicao">
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">QUANDO O PRODUTO ACABA</p>
+            <h2>Sua constância pode continuar.</h2>
+            <p>
+              Ideias gerais para quando um item da sua rotina
+              não está disponível.
+            </p>
+          </div>
+        </div>
+
+        <div class="tips">
+
+          <article>
+            <small>01</small>
+            <h3>Volte ao essencial</h3>
+            <p>
+              Mantenha somente os cuidados básicos que já
+              sejam adequados para você.
+            </p>
+          </article>
+
+          <article>
+            <small>02</small>
+            <h3>Não improvise</h3>
+            <p>
+              Não substitua tratamentos prescritos sem
+              orientação profissional.
+            </p>
+          </article>
+
+          <article>
+            <small>03</small>
+            <h3>Peça orientação</h3>
+            <p>
+              Se não souber como proceder,
+              converse com um dermatologista.
+            </p>
+          </article>
+
+        </div>
+
+        <button id="stock"
+                class="button button-outline"
+                type="button"
+                aria-pressed="false">
+          Simular aviso de reposição
+        </button>
+
+        <p class="note" id="stock-status" aria-live="polite">
+          Nenhuma notificação real será enviada.
+        </p>
+
+      </section>
+
+      <!-- CONFIGURAÇÕES DA CONTA -->
+      <section class="card account-settings"
+               id="minha-conta"
+               aria-labelledby="account-title">
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">SEU PERFIL NUA</p>
+            <h2 id="account-title">Tudo do seu jeito.</h2>
+            <p>
+              Personalize seu perfil e escolha as notificações
+              que gostaria de receber em uma futura versão.
+            </p>
+          </div>
+
+          <span class="counter">SALVO NESTE NAVEGADOR</span>
+        </div>
+
+        <div class="settings-grid">
+
+          <form id="account-form" class="settings-panel">
+            <h3>Seus dados</h3>
+
+            <label for="account-name">
+              Como podemos chamar você?
+            </label>
+            <input id="account-name"
+                   name="name"
+                   type="text"
+                   minlength="2"
+                   maxlength="45"
+                   autocomplete="nickname"
+                   required>
+
+            <label for="account-email">
+              E-mail de demonstração
+            </label>
+            <input id="account-email"
+                   name="email"
+                   type="email"
+                   readonly
+                   aria-describedby="email-help">
+
+            <small id="email-help">
+              O e-mail não é verificado nem recebe mensagens.
+            </small>
+
+            <button class="button button-dark" type="submit">
+              Salvar meu nome
+            </button>
+          </form>
+
+          <form id="notifications-form" class="settings-panel">
+            <h3>Minhas notificações</h3>
+
+            <p>Escolha o que gostaria de acompanhar.</p>
+
+            <label class="notify-choice">
+              <span>
+                <strong>Lembretes da rotina</strong>
+                <small>Para manter a constância dos cuidados</small>
+              </span>
+              <input id="notify-routine" type="checkbox">
+            </label>
+
+            <label class="notify-choice">
+              <span>
+                <strong>Novidades NUA</strong>
+                <small>Novas linhas e conteúdos educativos</small>
+              </span>
+              <input id="notify-news" type="checkbox">
+            </label>
+
+            <label class="notify-choice">
+              <span>
+                <strong>Consultas e especialistas</strong>
+                <small>Atualizações sobre acompanhamentos futuros</small>
+              </span>
+              <input id="notify-consults" type="checkbox">
+            </label>
+
+            <button class="button button-dark" type="submit">
+              Salvar preferências
+            </button>
+
+            <small>
+              Nenhuma notificação ou e-mail real é enviado
+              neste protótipo.
+            </small>
+          </form>
+
+        </div>
+
+        <p id="account-status"
+           class="account-status"
+           role="status"
+           aria-live="polite">
+          As alterações deste perfil são guardadas apenas neste dispositivo.
+        </p>
+
+        <div class="account-actions">
+
+          <button id="logout"
+                  class="button button-outline"
+                  type="button">
+            Sair da minha conta
+          </button>
+
+          <button id="delete-account"
+                  class="text-button danger"
+                  type="button">
+            Apagar meus dados de demonstração
+          </button>
+
+        </div>
+
+        <p class="note">
+          Use dados fictícios. Não há acesso protegido por senha,
+          servidor, cadastro real, diagnóstico nem integração com profissionais.
+        </p>
+
+      </section>
+
+      <!-- SOBRE A MARCA -->
+      <section class="about">
+        <p class="eyebrow">QUEM SOMOS</p>
+
+        <h2>
+          Há muitas formas<br>
+          de estar na própria pele.
+        </h2>
+
+        <p>
+          A NUA reúne PHILIA, HOLOS, SOLARA, SYNA e SPOROS.
+          ATMA é o DNA conceitual da marca.
+          Esta apresentação poderá receber o texto institucional definitivo.
+        </p>
+
+        <a href="index.html#sobre" class="inline-link">
+          Conhecer a NUA
+        </a>
+      </section>
+
+      <footer>
+        <span>NUA. CARE</span>
+        <p>
+          Protótipo de experiência. Não realiza diagnóstico, consulta,
+          conexão com convênio ou compras.
+        </p>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- JANELAS DE INFORMAÇÃO -->
+  <dialog id="info-dialog"
+          class="modal"
+          aria-labelledby="modal-title">
+
+    <div class="modal-top">
+      <p class="eyebrow">MEU ESPAÇO NUA</p>
+      <button class="close"
+              data-close
+              type="button"
+              aria-label="Fechar">×</button>
+    </div>
+
+    <h2 id="modal-title"></h2>
+    <div id="modal-body"></div>
+
+    <button class="button button-dark" data-close type="button">
+      Entendi
+    </button>
+  </dialog>
+
+  <!-- PERCEPÇÕES DA PELE -->
+  <dialog id="skin-dialog"
+          class="modal"
+          aria-labelledby="skin-dialog-title">
+
+    <div class="modal-top">
+      <p class="eyebrow">MINHAS PERCEPÇÕES</p>
+      <button class="close"
+              data-close
+              type="button"
+              aria-label="Fechar">×</button>
+    </div>
+
+    <h2 id="skin-dialog-title">
+      O que você percebe na sua pele?
+    </h2>
+
+    <p>
+      Escolha as sensações que reconhece. Isso não identifica
+      doenças nem substitui uma avaliação profissional.
+    </p>
+
+    <form id="skin-form">
+
+      <label class="choice">
+        <input type="checkbox" value="Ressecamento">
+        Ressecamento ou repuxamento
+      </label>
+
+      <label class="choice">
+        <input type="checkbox" value="Oleosidade">
+        Brilho ou oleosidade
+      </label>
+
+      <label class="choice">
+        <input type="checkbox" value="Sensibilidade">
+        Reação a cosméticos
+      </label>
+
+      <label class="choice">
+        <input type="checkbox" value="Conforto">
+        Conforto ao longo do dia
+      </label>
+
+      <p id="skin-error" class="error" role="alert"></p>
+
+      <button class="button button-dark" type="submit">
+        Atualizar meu mapa
+      </button>
+    </form>
+  </dialog>
+
+</body>
+</html>

@@ -1,0 +1,746 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Conheça a linha Philia da NUA CARE."
+    >
+
+    <title>Linha Philia | NUA CARE</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link
+        rel="preload"
+        as="image"
+        href="imagens/philiamockup.png"
+        fetchpriority="high"
+    >
+
+
+    <!-- =====================================
+         TRANSIÇÃO DE ENTRADA
+         ===================================== -->
+
+    <script>
+
+        const arrivalParams =
+            new URLSearchParams(
+                location.search
+            );
+
+        let comingFromHome =
+            arrivalParams.has("returnProduct");
+
+        try {
+
+            if (
+                document.referrer &&
+                new URL(document.referrer).origin ===
+                    location.origin &&
+                /\/index\.html$/i.test(
+                    new URL(
+                        document.referrer
+                    ).pathname
+                )
+            ) {
+
+                comingFromHome = true;
+
+            }
+
+        } catch (_) {}
+
+
+        if (comingFromHome) {
+
+            document.documentElement.classList.add(
+                "philia-chegando"
+            );
+
+        }
+
+
+        window.addEventListener(
+            "pagereveal",
+            (event) => {
+
+                const done = () => {
+
+                    document.documentElement
+                        .classList.remove(
+                            "philia-chegando"
+                        );
+
+                };
+
+                if (event.viewTransition) {
+
+                    event.viewTransition.finished.then(
+                        done,
+                        done
+                    );
+
+                } else {
+
+                    done();
+
+                }
+
+            }
+        );
+
+    </script>
+
+
+    <style>
+
+        /* =====================================
+           PHILIA — POSIÇÃO DA EMBALAGEM
+           =====================================
+
+           A embalagem acompanha a rolagem
+           normalmente, sem ficar presa.
+
+           ===================================== */
+
+        .philia-page .atma-sticky-product {
+
+            position: relative;
+
+            top: auto;
+
+            height: 100vh;
+
+            z-index: 3;
+
+            overflow: visible;
+
+            pointer-events: none;
+
+        }
+
+
+        /* =====================================
+           ENQUADRAMENTO NA PÁGINA
+           =====================================
+
+           Centralização horizontal.
+
+           Mesma posição definida no
+           destino do zoom no index.html.
+
+           A embalagem fica 145px acima
+           da posição original.
+           ===================================== */
+
+        .philia-page .philia-detail-frame {
+
+            position: absolute;
+
+            left: 50vw;
+
+            top: calc(
+                var(--detail-image-top) - 145px
+            );
+
+            width: var(--detail-image-width);
+
+            height: var(--detail-image-height);
+
+            transform: translateX(-50%);
+
+            transform-origin: center center;
+
+        }
+
+
+        /* =====================================
+           IMAGEM DA PHILIA
+           =====================================
+
+           Entrada:
+           Escala 1.2
+           Rotação 0°
+
+           Scroll:
+           Rotação até -30°
+           Subida até 75px
+           Ampliação adicional de 7%
+           ===================================== */
+
+        .philia-page
+        .atma-sticky-product
+        .philia-detail-img {
+
+            position: static;
+
+            display: block;
+
+            left: auto;
+            top: auto;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: contain;
+
+            transform: none;
+
+            transform-origin: center center;
+
+            scale: var(
+                --philia-scale,
+                1.2
+            );
+
+            rotate: var(
+                --philia-angle,
+                0deg
+            );
+
+            translate: 0 var(
+                --philia-rise,
+                0px
+            );
+
+            animation: none;
+
+            filter:
+                drop-shadow(
+                    0 12px 12px rgb(0 0 0 / 8%)
+                )
+                drop-shadow(
+                    0 28px 25px rgb(0 0 0 / 7%)
+                );
+
+        }
+
+
+        /* =====================================
+           TEXTO ATRÁS DA EMBALAGEM
+           ===================================== */
+
+        .philia-page .atma-story-panels {
+
+            position: relative;
+
+            z-index: 2;
+
+        }
+
+
+        /* =====================================
+           TRANSIÇÃO CONTÍNUA
+           ===================================== */
+
+        @media (prefers-reduced-motion: no-preference) {
+
+            html.philia-chegando
+            .philia-detail-img {
+
+                view-transition-name:
+                    nua-philia-continuo;
+
+            }
+
+
+            ::view-transition-group(
+                nua-philia-continuo
+            ) {
+
+                animation-duration: .24s;
+
+                animation-timing-function:
+                    cubic-bezier(.22, 1, .36, 1);
+
+            }
+
+
+            ::view-transition-old(
+                nua-philia-continuo
+            ) {
+
+                animation: none;
+
+                opacity: 1;
+
+            }
+
+
+            ::view-transition-new(
+                nua-philia-continuo
+            ) {
+
+                animation:
+                    nuaPhiliaEntrar .24s
+                    ease-out both;
+
+            }
+
+        }
+
+
+        @keyframes nuaPhiliaEntrar {
+
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+
+        }
+
+
+        /* =====================================
+           ACESSIBILIDADE
+           ===================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .philia-page
+            .atma-sticky-product
+            .philia-detail-img {
+
+                rotate: 0deg;
+
+                translate: 0 0;
+
+                scale: 1.2;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body class="atma-page philia-page">
+
+    <!-- =====================================
+         CABEÇALHO
+         ===================================== -->
+
+    <header class="atma-header">
+
+        <a
+            class="mini-logo"
+            href="index.html"
+        >
+            NUA
+        </a>
+
+        <a
+            class="atma-back"
+            href="index.html#produtos"
+        >
+            ← VOLTAR AOS PRODUTOS
+        </a>
+
+    </header>
+
+
+    <main>
+
+        <!-- =====================================
+             EXPERIÊNCIA DA PHILIA
+             ===================================== -->
+
+        <div class="atma-experience">
+
+
+            <!-- EMBALAGEM -->
+
+            <div
+                class="atma-sticky-product"
+                aria-hidden="true"
+            >
+
+                <div class="philia-detail-frame">
+
+                    <img
+                        class="line-detail-img philia-detail-img"
+                        src="imagens/philiamockup.png"
+                        decoding="sync"
+                        fetchpriority="high"
+                        alt=""
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================
+                 CONTEÚDO DA LINHA
+                 ================================= -->
+
+            <div class="atma-story-panels">
+
+
+                <!-- PRIMEIRA TELA -->
+
+                <section
+                    class="atma-panel atma-panel-intro"
+                >
+
+                    <p class="atma-eyebrow">
+                        NUA CARE · LINHA PHILIA
+                    </p>
+
+
+                    <!-- NOME ANIMADO -->
+
+                    <h1
+                        class="letter-reveal"
+                        aria-label="Philia"
+                    >
+
+                        <span
+                            class="letter-mask"
+                            aria-hidden="true"
+                        >
+                            <span
+                                class="letter"
+                                style="animation-delay: .18s"
+                            >P</span>
+                        </span>
+
+                        <span
+                            class="letter-mask"
+                            aria-hidden="true"
+                        >
+                            <span
+                                class="letter"
+                                style="animation-delay: .30s"
+                            >h</span>
+                        </span>
+
+                        <span
+                            class="letter-mask"
+                            aria-hidden="true"
+                        >
+                            <span
+                                class="letter"
+                                style="animation-delay: .42s"
+                            >i</span>
+                        </span>
+
+                        <span
+                            class="letter-mask"
+                            aria-hidden="true"
+                        >
+                            <span
+                                class="letter"
+                                style="animation-delay: .54s"
+                            >l</span>
+                        </span>
+
+                        <span
+                            class="letter-mask"
+                            aria-hidden="true"
+                        >
+                            <span
+                                class="letter"
+                                style="animation-delay: .66s"
+                            >i</span>
+                        </span>
+
+                        <span
+                            class="letter-mask"
+                            aria-hidden="true"
+                        >
+                            <span
+                                class="letter"
+                                style="animation-delay: .78s"
+                            >a</span>
+                        </span>
+
+                    </h1>
+
+
+                    <p class="atma-scroll-tip">
+                        ROLE PARA CONHECER ↓
+                    </p>
+
+                </section>
+
+
+                <!-- =================================
+                     CONCEITO
+                     ================================= -->
+
+                <section
+                    class="atma-panel atma-panel-left"
+                >
+
+                    <div class="atma-copy">
+
+                        <p class="atma-eyebrow">
+                            01 — O CONCEITO
+                        </p>
+
+                        <h2>
+                            O que é Philia?
+                        </h2>
+
+                        <p>
+                            Este espaço receberá a
+                            descrição oficial do
+                            conceito da linha Philia.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =================================
+                     INFORMAÇÕES DA LINHA
+                     ================================= -->
+
+                <section
+                    class="atma-panel atma-panel-right"
+                >
+
+                    <div class="atma-copy">
+
+                        <p class="atma-eyebrow">
+                            02 — A LINHA
+                        </p>
+
+                        <h2>
+                            Conheça a linha
+                        </h2>
+
+                        <p>
+                            Aqui vamos apresentar
+                            os produtos e as
+                            características da
+                            linha Philia.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             ENCERRAMENTO
+             ===================================== -->
+
+        <section class="atma-ending">
+
+            <p>NUA CARE</p>
+
+            <h2>
+                BEAUTY IN ITS OWN FORM.
+            </h2>
+
+            <a href="index.html#produtos">
+                ← EXPLORAR OUTRAS LINHAS
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT ORIGINAL -->
+
+    <script src="script.js"></script>
+
+
+    <!-- =====================================
+         MOVIMENTO DA PHILIA NO SCROLL
+         ===================================== -->
+
+    <script>
+
+        (() => {
+
+            const image =
+                document.querySelector(
+                    ".philia-detail-img"
+                );
+
+            if (!image) {
+                return;
+            }
+
+
+            const reducedMotion =
+                window.matchMedia(
+                    "(prefers-reduced-motion: reduce)"
+                );
+
+
+            let frameRequested = false;
+
+
+            function updatePhiliaOnScroll() {
+
+                frameRequested = false;
+
+
+                /* MOVIMENTO REDUZIDO */
+
+                if (reducedMotion.matches) {
+
+                    image.style.removeProperty(
+                        "--philia-angle"
+                    );
+
+                    image.style.removeProperty(
+                        "--philia-rise"
+                    );
+
+                    image.style.removeProperty(
+                        "--philia-scale"
+                    );
+
+                    return;
+
+                }
+
+
+                /* =================================
+                   PROGRESSO DA ROLAGEM
+                   ================================= */
+
+                const distance = Math.max(
+                    220,
+                    window.innerHeight * 0.6
+                );
+
+
+                const progress = Math.min(
+                    1,
+                    Math.max(
+                        0,
+                        window.scrollY / distance
+                    )
+                );
+
+
+                const eased =
+                    progress * progress *
+                    (3 - 2 * progress);
+
+
+                /* =================================
+                   GIRO
+
+                   0° até -30°
+                   ================================= */
+
+                const degrees =
+                    -30 * eased;
+
+
+                /* =================================
+                   SUBIDA
+
+                   Até 75 pixels
+                   ================================= */
+
+                const risePx =
+                    -75 * eased;
+
+
+                /* =================================
+                   APROXIMAÇÃO
+
+                   Escala 1.2 + 7%
+                   ================================= */
+
+                const scale =
+                    1.2 * (
+                        1 + 0.07 * eased
+                    );
+
+
+                /* APLICA À EMBALAGEM */
+
+                image.style.setProperty(
+                    "--philia-angle",
+                    `${degrees.toFixed(2)}deg`
+                );
+
+                image.style.setProperty(
+                    "--philia-rise",
+                    `${risePx.toFixed(1)}px`
+                );
+
+                image.style.setProperty(
+                    "--philia-scale",
+                    scale.toFixed(4)
+                );
+
+            }
+
+
+            /* =================================
+               ATUALIZAÇÃO DO MOVIMENTO
+               ================================= */
+
+            function scheduleUpdate() {
+
+                if (frameRequested) {
+                    return;
+                }
+
+                frameRequested = true;
+
+                window.requestAnimationFrame(
+                    updatePhiliaOnScroll
+                );
+
+            }
+
+
+            /* =================================
+               EVENTOS
+               ================================= */
+
+            window.addEventListener(
+                "scroll",
+                scheduleUpdate,
+                { passive: true }
+            );
+
+            window.addEventListener(
+                "resize",
+                scheduleUpdate
+            );
+
+            reducedMotion.addEventListener?.(
+                "change",
+                scheduleUpdate
+            );
+
+
+            /* ESTADO INICIAL */
+
+            scheduleUpdate();
+
+        })();
+
+    </script>
+
+</body>
+</html>

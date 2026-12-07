@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta
+    name="description"
+    content="Entre na sua conta de demonstração NUA CARE."
+  >
+
+  <title>Minha Conta | NUA CARE</title>
+
+  <style>
+
+    :root {
+      --ink: #1B1716;
+      --plum: #2E164E;
+      --lavender: #D1BDD5;
+      --soft: #F0E8EC;
+      --line: #E7DCE9;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #F0E8EC;
+      color: var(--ink);
+      font: 15px/1.6 Arial, sans-serif;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--plum);
+      outline-offset: 4px;
+    }
+
+
+    /* CABEÇALHO */
+
+    .top {
+      height: 86px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(22px, 5vw, 80px);
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .brand {
+      text-decoration: none;
+      font: 42px/.8 Georgia, serif;
+      letter-spacing: -.1em;
+    }
+
+    .back {
+      text-decoration: none;
+      letter-spacing: .09em;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+
+    /* DIVISÃO DA PÁGINA */
+
+    .layout {
+      display: grid;
+      grid-template-columns:
+        minmax(300px, .95fr)
+        minmax(350px, 1fr);
+
+      min-height: calc(100vh - 86px);
+    }
+
+
+    /* LADO ESQUERDO */
+
+    .feature {
+      position: relative;
+      isolation: isolate;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+
+      overflow: hidden;
+
+      padding: clamp(38px, 7vw, 100px);
+
+      background: linear-gradient(
+        150deg,
+        #241039 0%,
+        #2E164E 56%,
+        #422262 100%
+      );
+
+      color: #F0E8EC;
+    }
+
+    .feature::after {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      inset: -20%;
+
+      background:
+        radial-gradient(
+          circle at 83% 24%,
+          rgb(209 189 213 / 19%),
+          transparent 35%
+        ),
+
+        radial-gradient(
+          circle at 12% 86%,
+          rgb(209 189 213 / 11%),
+          transparent 46%
+        );
+
+      pointer-events: none;
+    }
+
+    .feature > :not(.colony-field) {
+      position: relative;
+      z-index: 2;
+    }
+
+
+    /* COLÔNIAS DESFOCADAS */
+
+    .colony-field {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .colony {
+      position: absolute;
+
+      left: var(--x);
+      bottom: -23%;
+
+      width: var(--size);
+      aspect-ratio: 1;
+
+      opacity: 0;
+
+      will-change: transform, opacity;
+
+      animation:
+        colony-rise var(--duration) linear infinite;
+
+      animation-delay: var(--delay);
+    }
+
+
+    /* HALO DIFUSO AO REDOR DAS COLÔNIAS */
+
+    .colony::before {
+      content: "";
+
+      position: absolute;
+      inset: -30%;
+
+      border-radius: 50%;
+
+      background: radial-gradient(
+        circle,
+        rgb(209 189 213 / 27%) 0%,
+        rgb(209 189 213 / 14%) 38%,
+        transparent 72%
+      );
+
+      filter: blur(17px);
+    }
+
+
+    /* DESFOQUE PRINCIPAL */
+
+    .colony canvas {
+      position: relative;
+      display: block;
+
+      width: 100%;
+      height: 100%;
+
+      opacity: .88;
+
+      filter: blur(var(--blur, 8px));
+    }
+
+    .colony:nth-of-type(odd) canvas {
+      transform: rotate(31deg) scaleX(-1);
+    }
+
+
+    /* MOVIMENTO SUAVE DE SUBIDA */
+
+    @keyframes colony-rise {
+
+      0% {
+        transform:
+          translate3d(0, 80px, 0)
+          scale(.88)
+          rotate(-6deg);
+
+        opacity: 0;
+      }
+
+      16% {
+        opacity: var(--alpha, .42);
+      }
+
+      76% {
+        opacity: var(--alpha, .42);
+      }
+
+      100% {
+        transform:
+          translate3d(var(--drift), -140vh, 0)
+          scale(1.1)
+          rotate(18deg);
+
+        opacity: 0;
+      }
+
+    }
+
+
+    /* TEXTOS DO LADO ESQUERDO */
+
+    .eyebrow {
+      color: var(--plum);
+      letter-spacing: .2em;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .feature h1 {
+      margin: 70px 0 20px;
+      max-width: 610px;
+
+      font: normal
+        clamp(60px, 7.2vw, 112px)/.91
+        Georgia, serif;
+
+      letter-spacing: -.06em;
+    }
+
+    .feature h1 em {
+      color: #D1BDD5;
+      font-weight: normal;
+    }
+
+    .feature p {
+      max-width: 390px;
+      color: #EBE0F0;
+    }
+
+    .feature .eyebrow {
+      color: #D1BDD5;
+    }
+
+    .feature footer {
+      margin-top: 95px;
+      font-size: 11px;
+      letter-spacing: .12em;
+      color: #D1BDD5;
+    }
+
+
+    /* LADO DIREITO */
+
+    .content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 46px 24px;
+    }
+
+    .auth-card {
+      width: min(100%, 470px);
+
+      padding: clamp(25px, 3vw, 45px);
+
+      background: #fff;
+      border: 1px solid var(--line);
+
+      box-shadow:
+        0 30px 90px rgb(46 22 78 / 9%);
+
+      border-radius: 18px;
+    }
+
+
+    /* ETAPAS DO CADASTRO */
+
+    .steps {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      color: #776D7D;
+
+      margin-bottom: 28px;
+
+      letter-spacing: .13em;
+      font-size: 10px;
+      font-weight: bold;
+    }
+
+    .steps b {
+      width: 27px;
+      height: 27px;
+
+      display: grid;
+      place-items: center;
+
+      border-radius: 50%;
+
+      color: white;
+      background: var(--plum);
+    }
+
+    .steps i {
+      height: 1px;
+      width: 30px;
+      background: var(--line);
+    }
+
+
+    /* FORMULÁRIO */
+
+    h2 {
+      margin: 0 0 12px;
+
+      font: normal 39px/1.07 Georgia, serif;
+
+      letter-spacing: -.04em;
+    }
+
+    .description {
+      margin: 0 0 28px;
+      color: #665D6D;
+      font-size: 14px;
+    }
+
+    label.field-label {
+      display: block;
+      margin: 17px 0 7px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .field {
+      display: block;
+      width: 100%;
+      height: 52px;
+
+      border: 1px solid #C9B8D0;
+      border-radius: 9px;
+
+      background: white;
+      color: var(--ink);
+
+      padding: 0 15px;
+    }
+
+    .field:focus {
+      outline: 2px solid #9173A5;
+      outline-offset: 1px;
+    }
+
+
+    /* CONFIRMAÇÃO */
+
+    .consent {
+      display: flex;
+      align-items: start;
+      gap: 10px;
+
+      margin: 25px 0 18px;
+
+      color: #665D6D;
+      font-size: 12px;
+    }
+
+    .consent input {
+      accent-color: var(--plum);
+
+      width: 17px;
+      height: 17px;
+
+      margin-top: 2px;
+
+      flex-shrink: 0;
+    }
+
+
+    /* BOTÕES */
+
+    .primary {
+      display: block;
+      width: 100%;
+
+      background: #2E164E;
+      color: white;
+
+      border: 0;
+      border-radius: 100px;
+
+      min-height: 50px;
+
+      padding: 12px 20px;
+
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    .primary:hover {
+      background: #482568;
+    }
+
+    .secondary {
+      border: 0;
+      background: transparent;
+
+      padding: 12px 0;
+
+      font-size: 12px;
+      color: var(--plum);
+
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+
+    /* AVISOS */
+
+    .notice {
+      background: #F0E8EC;
+      color: #665D6D;
+
+      font-size: 12px;
+      line-height: 1.6;
+
+      padding: 16px;
+      border-radius: 10px;
+
+      margin: 23px 0 0;
+    }
+
+
+    /* CÓDIGO DEMONSTRATIVO */
+
+    .demo-code {
+      margin: 22px 0;
+      padding: 18px 20px;
+
+      border: 1px dashed #A68DB6;
+      background: #F0E8EC;
+
+      border-radius: 11px;
+      text-align: center;
+    }
+
+    .demo-code span {
+      display: block;
+      color: var(--plum);
+      font-size: 11px;
+      letter-spacing: .08em;
+    }
+
+    .demo-code strong {
+      display: block;
+
+      margin: 5px 0;
+
+      letter-spacing: .18em;
+      font: 32px Georgia, serif;
+    }
+
+    .demo-code button {
+      background: transparent;
+      border: 0;
+
+      color: var(--plum);
+      font-size: 12px;
+
+      text-decoration: underline;
+    }
+
+    .error {
+      margin: 12px 0;
+      min-height: 16px;
+
+      color: #a0444c;
+      font-size: 12px;
+    }
+
+
+    /* PERFIL EXISTENTE */
+
+    .resume {
+      padding: 22px;
+      border-radius: 12px;
+
+      background: var(--soft);
+
+      margin-bottom: 20px;
+    }
+
+    .resume strong {
+      display: block;
+      font: 25px Georgia, serif;
+    }
+
+    .resume p {
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+
+    /* RESPONSIVIDADE */
+
+    @media (max-width: 820px) {
+
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .feature {
+        min-height: 320px;
+        padding: 28px;
+      }
+
+      .feature h1 {
+        font-size: 50px;
+        margin: 24px 0 12px;
+      }
+
+      .feature footer {
+        margin-top: 10px;
+      }
+
+      .content {
+        padding: 30px 18px 60px;
+      }
+
+    }
+
+
+    /* ACESSIBILIDADE */
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+      }
+
+      .colony-field {
+        display: none;
+      }
+
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+  <!-- CABEÇALHO -->
+
+  <header class="top">
+
+    <a
+      href="index.html"
+      class="brand"
+      aria-label="NUA, voltar à loja"
+    >
+      NUA.
+    </a>
+
+    <a href="index.html" class="back">
+      ← VOLTAR À LOJA
+    </a>
+
+  </header>
+
+
+  <main class="layout">
+
+
+    <!-- LADO ESQUERDO -->
+
+    <section
+      class="feature"
+      aria-label="Apresentação da experiência"
+    >
+
+      <div class="colony-field" aria-hidden="true">
+
+        <!-- COLÔNIAS DESFOCADAS -->
+
+        <span
+          class="colony"
+          style="--x:6%;--size:116px;--duration:38s;--delay:-13s;--drift:65px;--alpha:.56;--blur:8px"
+        >
+          <canvas
+            width="200"
+            height="200"
+            data-seed="2"
+          ></canvas>
+        </span>
+
+        <span
+          class="colony"
+          style="--x:35%;--size:72px;--duration:30s;--delay:-25s;--drift:-42px;--alpha:.48;--blur:6px"
+        >
+          <canvas
+            width="200"
+            height="200"
+            data-seed="5"
+          ></canvas>
+        </span>
+
+        <span
+          class="colony"
+          style="--x:67%;--size:160px;--duration:46s;--delay:-33s;--drift:-71px;--alpha:.45;--blur:13px"
+        >
+          <canvas
+            width="200"
+            height="200"
+            data-seed="11"
+          ></canvas>
+        </span>
+
+        <span
+          class="colony"
+          style="--x:80%;--size:58px;--duration:29s;--delay:-7s;--drift:-80px;--alpha:.55;--blur:6px"
+        >
+          <canvas
+            width="200"
+            height="200"
+            data-seed="17"
+          ></canvas>
+        </span>
+
+        <span
+          class="colony"
+          style="--x:19%;--size:142px;--duration:49s;--delay:-41s;--drift:93px;--alpha:.46;--blur:12px"
+        >
+          <canvas
+            width="200"
+            height="200"
+            data-seed="23"
+          ></canvas>
+        </span>
+
+        <span
+          class="colony"
+          style="--x:52%;--size:89px;--duration:35s;--delay:-5s;--drift:45px;--alpha:.54;--blur:7px"
+        >
+          <canvas
+            width="200"
+            height="200"
+            data-seed="31"
+          ></canvas>
+        </span>
+
+        <span
+          class="colony"
+          style="--x:91%;--size:104px;--duration:43s;--delay:-21s;--drift:-113px;--alpha:.49;--blur:9px"
+        >
+          <canvas
+            width="200"
+            height="200"
+            data-seed="41"
+          ></canvas>
+        </span>
+
+      </div>
+
+
+      <!-- TEXTO PRINCIPAL -->
+
+      <div>
+
+        <p class="eyebrow">
+          NUA CARE / SUA JORNADA
+        </p>
+
+        <h1>
+          Seu espaço.<br>
+          <em>Seu ritmo.</em>
+        </h1>
+
+        <p>
+          Um lugar para acompanhar o cuidado,
+          conhecer sua rotina e manter o que
+          importa por perto.
+        </p>
+
+      </div>
+
+
+      <footer>
+        PERSONAL CARE, PERSONAL CONNECTION.
+      </footer>
+
+    </section>
+
+
+
+    <!-- LADO DIREITO -->
+
+    <section class="content">
+
+      <div class="auth-card">
+
+        <div class="steps">
+          <b>01</b>
+          IDENTIFICAÇÃO
+          <i></i>
+          <b>02</b>
+          ACESSO
+        </div>
+
+
+        <!-- PERFIL JÁ CADASTRADO -->
+
+        <div id="resume-step" hidden>
+
+          <p class="eyebrow">
+            VOCÊ JÁ ESTÁ AQUI
+          </p>
+
+          <h2>
+            Bem-vinda de volta.
+          </h2>
+
+          <div class="resume">
+
+            <strong id="resume-name"></strong>
+
+            <p id="resume-email"></p>
+
+          </div>
+
+          <a
+            class="primary"
+            href="perfil.html"
+            style="text-decoration:none;text-align:center"
+          >
+            Abrir meu espaço
+          </a>
+
+          <button
+            id="resume-logout"
+            type="button"
+            class="secondary"
+          >
+            Entrar novamente com e-mail
+          </button>
+
+        </div>
+
+
+
+        <!-- CADASTRO -->
+
+        <form id="email-step">
+
+          <p class="eyebrow">
+            CRIE SEU ESPAÇO NUA
+          </p>
+
+          <h2>
+            Vamos começar?
+          </h2>
+
+          <p class="description">
+            Entre com um e-mail fictício para
+            visualizar como seria uma conta
+            personalizada.
+          </p>
+
+
+          <label class="field-label" for="email">
+            Seu e-mail
+          </label>
+
+          <input
+            class="field"
+            id="email"
+            name="email"
+            type="email"
+            placeholder="exemplo@teste.com"
+            autocomplete="off"
+            maxlength="100"
+            required
+          >
+
+
+          <label class="field-label" for="name">
+            Como podemos chamar você?
+          </label>
+
+          <input
+            class="field"
+            id="name"
+            name="name"
+            type="text"
+            placeholder="Seu nome"
+            autocomplete="off"
+            minlength="2"
+            maxlength="45"
+            required
+          >
+
+
+          <label class="consent">
+
+            <input
+              id="consent"
+              type="checkbox"
+              required
+            >
+
+            <span>
+              Entendi que esta é uma simulação
+              e usarei dados fictícios.
+              Os dados preenchidos ficarão
+              somente neste navegador.
+            </span>
+
+          </label>
+
+
+          <p
+            class="error"
+            id="email-error"
+            role="alert"
+          ></p>
+
+
+          <button class="primary" type="submit">
+            Continuar com meu e-mail →
+          </button>
+
+
+          <p class="notice">
+            Esta experiência não cria uma
+            conta real e não envia e-mails.
+            Apenas um perfil de demonstração
+            fica salvo por navegador.
+          </p>
+
+        </form>
+
+
+
+        <!-- VERIFICAÇÃO -->
+
+        <form id="code-step" hidden>
+
+          <p class="eyebrow">
+            VERIFICAÇÃO DEMONSTRATIVA
+          </p>
+
+          <h2>
+            Confirme seu acesso.
+          </h2>
+
+          <p class="description">
+            Em um site real, você receberia
+            um código por e-mail.
+            Aqui ele aparece na tela para
+            você experimentar o fluxo.
+          </p>
+
+
+          <div class="demo-code">
+
+            <span>
+              SEU CÓDIGO DE TESTE
+            </span>
+
+            <strong id="demo-code-value">
+              ------
+            </strong>
+
+            <button
+              id="fill-code"
+              type="button"
+            >
+              Preencher automaticamente
+            </button>
+
+          </div>
+
+
+          <label
+            class="field-label"
+            for="verification"
+          >
+            Digite os 6 números
+          </label>
+
+          <input
+            class="field"
+            id="verification"
+            name="verification"
+            inputmode="numeric"
+            pattern="[0-9]{6}"
+            maxlength="6"
+            autocomplete="one-time-code"
+            placeholder="000000"
+            required
+          >
+
+
+          <p
+            class="error"
+            id="code-error"
+            role="alert"
+          ></p>
+
+
+          <button
+            class="primary"
+            type="submit"
+          >
+            Entrar no Meu Espaço →
+          </button>
+
+
+          <button
+            class="secondary"
+            id="back-to-email"
+            type="button"
+          >
+            ← Corrigir meu e-mail
+          </button>
+
+        </form>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+
+  <!-- JAVASCRIPT DAS COLÔNIAS -->
+
+  <script>
+
+    (() => {
+
+      function randomGenerator(seed) {
+
+        let state = seed >>> 0;
+
+        return () => {
+
+          state += 0x6D2B79F5;
+
+          let value = state;
+
+          value = Math.imul(
+            value ^ (value >>> 15),
+            value | 1
+          );
+
+          value ^= value + Math.imul(
+            value ^ (value >>> 7),
+            value | 61
+          );
+
+          return (
+            (value ^ (value >>> 14)) >>> 0
+          ) / 4294967296;
+
+        };
+
+      }
+
+
+      function noiseLayer(size, spacing, random) {
+
+        const width =
+          Math.ceil(size / spacing) + 2;
+
+        const values = Array.from(
+          { length: width * width },
+          random
+        );
+
+        return (x, y) => {
+
+          const gx = Math.max(
+            0,
+            Math.min(
+              width - 2.001,
+              x / spacing
+            )
+          );
+
+          const gy = Math.max(
+            0,
+            Math.min(
+              width - 2.001,
+              y / spacing
+            )
+          );
+
+          const ix = Math.floor(gx);
+          const iy = Math.floor(gy);
+
+          let fx = gx - ix;
+          let fy = gy - iy;
+
+          fx = fx * fx * (3 - 2 * fx);
+          fy = fy * fy * (3 - 2 * fy);
+
+          const a =
+            values[iy * width + ix];
+
+          const b =
+            values[iy * width + ix + 1];
+
+          const c =
+            values[(iy + 1) * width + ix];
+
+          const d =
+            values[(iy + 1) * width + ix + 1];
+
+          return (
+            (a + (b - a) * fx) * (1 - fy) +
+            (c + (d - c) * fx) * fy
+          );
+
+        };
+
+      }
+
+
+      function renderColony(canvas) {
+
+        const context =
+          canvas.getContext("2d");
+
+        if (!context) return;
+
+        const seed =
+          Number(canvas.dataset.seed) || 1;
+
+        const size = canvas.width;
+
+        const random =
+          randomGenerator(seed * 749 + 17);
+
+        const broad =
+          noiseLayer(size, 39, random);
+
+        const medium =
+          noiseLayer(size, 12, random);
+
+        const fine =
+          noiseLayer(size, 3.5, random);
+
+        const variant = seed % 4;
+
+        const image =
+          context.createImageData(size, size);
+
+        const data = image.data;
+
+        const clamp = (value, low, high) =>
+          Math.max(
+            low,
+            Math.min(high, value)
+          );
+
+
+        for (let y = 0; y < size; y += 1) {
+
+          for (let x = 0; x < size; x += 1) {
+
+            const dx =
+              (x - size / 2) / (size / 2);
+
+            const dy =
+              (y - size / 2) / (size / 2);
+
+            const radius =
+              Math.hypot(dx, dy);
+
+            const angle =
+              Math.atan2(dy, dx);
+
+            const contour = broad(
+              size / 2 + Math.cos(angle) * 73,
+              size / 2 + Math.sin(angle) * 73
+            );
+
+            const boundary =
+              .77 +
+              (contour - .5) * .16 +
+              .018 * Math.sin(
+                angle * 7 + seed
+              ) +
+              .012 * Math.cos(
+                angle * 13 + seed * 1.7
+              );
+
+            const edge = clamp(
+              (boundary - radius) * 18,
+              0,
+              1
+            );
+
+            if (edge <= 0) continue;
+
+            const largeGrain =
+              broad(x, y);
+
+            const smallGrain =
+              medium(x, y);
+
+            const powder =
+              fine(x, y);
+
+            const speck =
+              random() > .985 ? -53 : 0;
+
+            const mottling =
+              (largeGrain - .5) * 55 +
+              (smallGrain - .5) * 72 +
+              (powder - .5) * 48 +
+              speck;
+
+            const relativeRadius =
+              radius / boundary;
+
+            const ring = (position, thickness) =>
+              Math.exp(
+                -Math.pow(
+                  (relativeRadius - position) /
+                    thickness,
+                  2
+                )
+              );
+
+            const darkCore =
+              Math.exp(
+                -Math.pow(
+                  relativeRadius / .31,
+                  4
+                )
+              );
+
+            const ringOuter =
+              ring(
+                .76,
+                .065 + smallGrain * .025
+              );
+
+            const ringMiddle =
+              ring(
+                .52,
+                .045 + fine(x, y) * .025
+              );
+
+            const ringInner =
+              ring(.31, .065);
+
+            const growthRings =
+              Math.sin(
+                radius * 44 +
+                largeGrain * 7
+              ) * 4;
+
+
+            let pigment = 0;
+            let halo = 0;
+
+
+            if (variant === 0) {
+
+              pigment =
+                darkCore * .67 +
+                ringMiddle * .25;
+
+              halo =
+                ringOuter * 32 +
+                ringInner * 19;
+
+            } else if (variant === 1) {
+
+              pigment =
+                darkCore * .21 +
+                ringMiddle * .53;
+
+              halo =
+                ringOuter * 43;
+
+            } else if (variant === 2) {
+
+              pigment =
+                darkCore * .52 +
+                ringOuter * .26;
+
+              halo =
+                ringMiddle * 37 +
+                ringInner * 13;
+
+            } else {
+
+              pigment =
+                darkCore * .31 +
+                ringInner * .34;
+
+              halo =
+                ringOuter * 26 +
+                ringMiddle * 23;
+
+            }
+
+
+            pigment = clamp(
+              pigment,
+              0,
+              .82
+            );
+
+            const shade =
+              mottling +
+              growthRings +
+              halo;
+
+            const alpha =
+              edge *
+              (.7 + .28 * (1 - radius));
+
+            const offset =
+              (y * size + x) * 4;
+
+
+            data[offset] = clamp(
+              209 - pigment * 124 + shade,
+              0,
+              255
+            );
+
+            data[offset + 1] = clamp(
+              189 - pigment * 134 + shade * .9,
+              0,
+              255
+            );
+
+            data[offset + 2] = clamp(
+              213 - pigment * 99 + shade,
+              0,
+              255
+            );
+
+            data[offset + 3] =
+              Math.round(alpha * 255);
+
+          }
+
+        }
+
+
+        context.putImageData(
+          image,
+          0,
+          0
+        );
+
+
+        /* PONTOS ORGÂNICOS NAS BORDAS */
+
+        for (let i = 0; i < 38; i += 1) {
+
+          const angle =
+            random() * Math.PI * 2;
+
+          const distance =
+            73 + random() * 28;
+
+          const x =
+            100 + Math.cos(angle) * distance;
+
+          const y =
+            100 + Math.sin(angle) * distance;
+
+          const dot =
+            .5 + random() * 2.2;
+
+          context.beginPath();
+
+          context.ellipse(
+            x,
+            y,
+            dot,
+            dot * (.6 + random()),
+            angle,
+            0,
+            Math.PI * 2
+          );
+
+          context.fillStyle =
+            `rgba(220,195,226,${.14 + random() * .3})`;
+
+          context.fill();
+
+        }
+
+      }
+
+
+      document
+        .querySelectorAll(".colony canvas")
+        .forEach(renderColony);
+
+    })();
+
+  </script>
+
+
+
+  <!-- JAVASCRIPT DO CADASTRO -->
+
+  <script>
+
+    (() => {
+
+      "use strict";
+
+      const KEY = "nua-demo-account-v1";
+
+      const $ = (selector) =>
+        document.querySelector(selector);
+
+
+      const read = () => {
+
+        try {
+
+          return JSON.parse(
+            localStorage.getItem(KEY) || "null"
+          );
+
+        } catch {
+
+          return null;
+
+        }
+
+      };
+
+
+      let saved = read();
+
+      let pending = null;
+
+      let code = "";
+
+
+      /* MOSTRAR ETAPAS */
+
+      function show(id) {
+
+        [
+          "#resume-step",
+          "#email-step",
+          "#code-step"
+        ].forEach((selector) => {
+
+          $(selector).hidden =
+            selector !== id;
+
+        });
+
+      }
+
+
+      /* RETOMAR PERFIL */
+
+      function resume() {
+
+        $("#resume-name").textContent =
+          saved.name;
+
+        $("#resume-email").textContent =
+          saved.email +
+          " · perfil de demonstração";
+
+        show("#resume-step");
+
+      }
+
+
+      if (
+        saved &&
+        saved.signedIn &&
+        saved.email
+      ) {
+
+        resume();
+
+      }
+
+
+      /* ENTRAR NOVAMENTE */
+
+      $("#resume-logout")
+        .addEventListener("click", () => {
+
+          saved.signedIn = false;
+
+          try {
+
+            localStorage.setItem(
+              KEY,
+              JSON.stringify(saved)
+            );
+
+          } catch {
+            /* Retoma pelo mesmo fluxo */
+          }
+
+          show("#email-step");
+
+        });
+
+
+      /* PRIMEIRA ETAPA */
+
+      $("#email-step")
+        .addEventListener("submit", (event) => {
+
+          event.preventDefault();
+
+          $("#email-error").textContent = "";
+
+          if (
+            !event.currentTarget.reportValidity()
+          ) {
+            return;
+          }
+
+          const email =
+            $("#email")
+              .value
+              .trim()
+              .toLowerCase();
+
+          const name =
+            $("#name")
+              .value
+              .trim();
+
+
+          if (
+            saved &&
+            saved.email !== email
+          ) {
+
+            $("#email-error").textContent =
+              "Já existe um perfil de teste neste navegador. Use o mesmo e-mail ou apague o perfil anterior em Minha Conta para criar outro.";
+
+            return;
+
+          }
+
+
+          if (name.length < 2) {
+
+            $("#email-error").textContent =
+              "Digite um nome com pelo menos 2 caracteres.";
+
+            return;
+
+          }
+
+
+          pending = {
+            email,
+            name
+          };
+
+
+          const digits =
+            new Uint32Array(1);
+
+          if (
+            window.crypto?.getRandomValues
+          ) {
+
+            window.crypto.getRandomValues(
+              digits
+            );
+
+          } else {
+
+            digits[0] =
+              Math.floor(
+                Math.random() * 1000000
+              );
+
+          }
+
+
+          code = String(
+            digits[0] % 1000000
+          ).padStart(6, "0");
+
+
+          $("#demo-code-value").textContent =
+            code;
+
+          $("#verification").value = "";
+
+          $("#code-error").textContent = "";
+
+          show("#code-step");
+
+          $("#verification").focus();
+
+        });
+
+
+      /* PREENCHER CÓDIGO */
+
+      $("#fill-code")
+        .addEventListener("click", () => {
+
+          $("#verification").value = code;
+
+          $("#verification").focus();
+
+        });
+
+
+      /* VOLTAR PARA E-MAIL */
+
+      $("#back-to-email")
+        .addEventListener("click", () => {
+
+          show("#email-step");
+
+        });
+
+
+      /* CONFIRMAR ACESSO */
+
+      $("#code-step")
+        .addEventListener("submit", (event) => {
+
+          event.preventDefault();
+
+
+          if (!pending) {
+
+            show("#email-step");
+
+            return;
+
+          }
+
+
+          if (
+            $("#verification").value.trim() !== code
+          ) {
+
+            $("#code-error").textContent =
+              "Código diferente do mostrado acima. Tente novamente.";
+
+            return;
+
+          }
+
+
+          const account =
+            saved &&
+            saved.email === pending.email
+
+              ? saved
+
+              : {
+
+                  email: pending.email,
+                  name: pending.name,
+
+                  skin: [],
+
+                  notifications: {
+                    routine: true,
+                    news: false,
+                    consults: true
+                  }
+
+                };
+
+
+          account.signedIn = true;
+
+
+          try {
+
+            localStorage.setItem(
+              KEY,
+              JSON.stringify(account)
+            );
+
+            window.location.assign(
+              "perfil.html"
+            );
+
+          } catch {
+
+            $("#code-error").textContent =
+              "Este navegador bloqueou o salvamento local. Ative o armazenamento para usar o protótipo.";
+
+          }
+
+        });
+
+    })();
+
+  </script>
+
+</body>
+</html>

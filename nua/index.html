@@ -1,0 +1,854 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conheça a NUA CARE e seus produtos.">
+    <title>NUA CARE</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="abertura.css">
+
+    <style>
+        /* ====================================
+           MINHA CONTA
+           ==================================== */
+
+        .account-entry {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-width: 38px;
+            min-height: 38px;
+            margin-left: 33px;
+            color: #171313;
+            text-decoration: none;
+        }
+
+        .account-entry svg {
+            width: 23px;
+            height: 23px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.45;
+            transition: transform .25s ease;
+        }
+
+        .account-entry:hover svg {
+            transform: translateY(-2px) scale(1.08);
+        }
+
+        .account-entry span {
+            font: bold 10px Arial, sans-serif;
+            letter-spacing: .06em;
+            white-space: nowrap;
+        }
+
+        .account-entry:focus-visible {
+            outline: 2px solid #76515a;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 700px) {
+            .account-entry {
+                margin-left: auto;
+                margin-right: 16px;
+            }
+
+            .account-entry span {
+                display: none;
+            }
+        }
+
+
+        /* ====================================
+           SYNA — PRESERVADA
+           ==================================== */
+
+        .product-syna .product-media-link > img {
+            rotate: 0deg;
+            transform-origin: center center;
+        }
+
+        .atma-transition-curtain
+        .product-syna .product-media-link > img {
+            transition:
+                transform 1.3s cubic-bezier(.22, 1, .36, 1),
+                rotate 1.3s cubic-bezier(.22, 1, .36, 1) !important;
+        }
+
+        .atma-transition-curtain.is-active
+        .product-syna .product-media-link > img {
+            rotate: -22deg;
+        }
+
+
+        /* ====================================
+           HOLOS — PRESERVADA
+           ==================================== */
+
+        .product-holos .product-media-link > img {
+            scale: 1.55;
+            translate: -65px -18px;
+            rotate: 0deg;
+            transform-origin: center center;
+        }
+
+        .atma-transition-curtain
+        .product-holos .product-media-link > img {
+            transition:
+                transform 1.3s cubic-bezier(.22, 1, .36, 1),
+                rotate 1.3s cubic-bezier(.22, 1, .36, 1) !important;
+        }
+
+        .atma-transition-curtain.is-active
+        .product-holos .product-media-link > img {
+            rotate: 0deg;
+        }
+
+
+        /* ====================================
+           SOLARA — PRESERVADA
+           ==================================== */
+
+        .product-solara .product-media-link > img {
+            scale: 2.4;
+            rotate: 0deg;
+            transform-origin: center center;
+        }
+
+        .atma-transition-curtain
+        .product-solara .product-media-link > img {
+            transition:
+                transform 1.3s cubic-bezier(.22, 1, .36, 1),
+                rotate 1.3s cubic-bezier(.22, 1, .36, 1) !important;
+        }
+
+        .atma-transition-curtain.is-active
+        .product-solara .product-media-link > img {
+            rotate: 0deg;
+        }
+
+
+        /* ====================================
+           PHILIA — PRESERVADA
+           ==================================== */
+
+        .product-philia .philia-package {
+            scale: 1.2;
+            transform-origin: center center;
+        }
+
+        .product-philia .philia-package > img {
+            rotate: 0deg;
+            transform-origin: center center;
+        }
+
+        .atma-transition-curtain
+        .product-philia .philia-package > img {
+            transition:
+                transform 1.3s cubic-bezier(.22, 1, .36, 1),
+                rotate 1.3s cubic-bezier(.22, 1, .36, 1) !important;
+        }
+
+        .atma-transition-curtain.is-active
+        .product-philia .philia-package > img {
+            rotate: 0deg;
+        }
+
+
+        /* ====================================
+           SPOROS — TAMANHO REDUZIDO
+           ====================================
+
+           Escala anterior: 1.55
+           Nova escala: 1.0
+
+           Redução de aproximadamente 35,5%.
+
+           O carrossel e os outros produtos
+           não mudam de tamanho.
+           ==================================== */
+
+        .product-sporos .product-media-link > img {
+            scale: 1;
+            rotate: 0deg;
+            transform-origin: center center;
+        }
+
+        .atma-transition-curtain
+        .product-sporos .product-media-link > img {
+            transition:
+                transform 1.3s cubic-bezier(.22, 1, .36, 1),
+                rotate 1.3s cubic-bezier(.22, 1, .36, 1) !important;
+        }
+
+        .atma-transition-curtain.is-active
+        .product-sporos .product-media-link > img {
+            rotate: 0deg;
+        }
+
+
+        /* ====================================
+           POSIÇÕES FINAIS DOS ZOOMS
+           ==================================== */
+
+        body[data-zoom-line="syna"]
+        .detail-transition-target {
+            left: 50vw;
+            top: calc(var(--detail-image-top) - 110px);
+        }
+
+        body[data-zoom-line="holos"]
+        .detail-transition-target {
+            left: calc(50vw - 55px);
+            top: calc(var(--detail-image-top) - 127px);
+        }
+
+        body[data-zoom-line="philia"]
+        .detail-transition-target {
+            left: 50vw;
+            top: calc(var(--detail-image-top) - 145px);
+        }
+
+        body[data-zoom-line="solara"]
+        .detail-transition-target {
+            left: calc(50vw - 40px);
+            top: calc(var(--detail-image-top) - 145px);
+        }
+
+        body[data-zoom-line="sporos"]
+        .detail-transition-target {
+            left: 50vw;
+            top: calc(var(--detail-image-top) - 145px);
+        }
+
+
+        /* ====================================
+           CONTINUIDADE ENTRE PÁGINAS
+           ==================================== */
+
+        @media (prefers-reduced-motion: no-preference) {
+
+            .atma-transition-curtain.is-active
+            .product-syna .product-media-link > img {
+                view-transition-name: nua-syna-continuo;
+            }
+
+            .atma-transition-curtain.is-active
+            .product-holos .product-media-link > img {
+                view-transition-name: nua-holos-continuo;
+            }
+
+            .atma-transition-curtain.is-active
+            .product-philia .philia-package > img {
+                view-transition-name: nua-philia-continuo;
+            }
+
+            .atma-transition-curtain.is-active
+            .product-solara .product-media-link > img {
+                view-transition-name: nua-solara-continuo;
+            }
+
+            .atma-transition-curtain.is-active
+            .product-sporos .product-media-link > img {
+                view-transition-name: nua-sporos-continuo;
+            }
+
+            ::view-transition-group(nua-syna-continuo),
+            ::view-transition-group(nua-holos-continuo),
+            ::view-transition-group(nua-philia-continuo),
+            ::view-transition-group(nua-solara-continuo),
+            ::view-transition-group(nua-sporos-continuo) {
+                animation-duration: .24s;
+                animation-timing-function:
+                    cubic-bezier(.22, 1, .36, 1);
+            }
+
+            ::view-transition-old(nua-syna-continuo),
+            ::view-transition-old(nua-holos-continuo),
+            ::view-transition-old(nua-philia-continuo),
+            ::view-transition-old(nua-solara-continuo),
+            ::view-transition-old(nua-sporos-continuo) {
+                animation: none;
+                opacity: 1;
+            }
+
+            ::view-transition-new(nua-syna-continuo) {
+                animation: nuaSynaEntrar .24s ease-out both;
+            }
+
+            ::view-transition-new(nua-holos-continuo) {
+                animation: nuaHolosEntrar .24s ease-out both;
+            }
+
+            ::view-transition-new(nua-philia-continuo) {
+                animation: nuaPhiliaEntrar .24s ease-out both;
+            }
+
+            ::view-transition-new(nua-solara-continuo) {
+                animation: nuaSolaraEntrar .24s ease-out both;
+            }
+
+            ::view-transition-new(nua-sporos-continuo) {
+                animation: nuaSporosEntrar .24s ease-out both;
+            }
+        }
+
+        @keyframes nuaSynaEntrar {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes nuaHolosEntrar {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes nuaPhiliaEntrar {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes nuaSolaraEntrar {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes nuaSporosEntrar {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+
+        /* ====================================
+           ACESSIBILIDADE
+           ==================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .atma-transition-curtain
+            .product-syna .product-media-link > img,
+
+            .atma-transition-curtain
+            .product-holos .product-media-link > img,
+
+            .atma-transition-curtain
+            .product-philia .philia-package > img,
+
+            .atma-transition-curtain
+            .product-solara .product-media-link > img,
+
+            .atma-transition-curtain
+            .product-sporos .product-media-link > img {
+                transition: none !important;
+            }
+        }
+
+    </style>
+
+
+    <!-- IDENTIFICA QUAL PRODUTO FOI CLICADO -->
+
+    <script>
+        document.addEventListener("click", (event) => {
+
+            const link = event.target.closest?.(
+                ".product-syna .product-media-link, " +
+                ".product-holos .product-media-link, " +
+                ".product-philia .product-media-link, " +
+                ".product-solara .product-media-link, " +
+                ".product-sporos .product-media-link"
+            );
+
+            if (!link) return;
+
+            const product = link.closest(".product");
+
+            document.body.dataset.zoomLine =
+                product.classList.contains("product-holos")
+                    ? "holos"
+                : product.classList.contains("product-philia")
+                    ? "philia"
+                : product.classList.contains("product-solara")
+                    ? "solara"
+                : product.classList.contains("product-sporos")
+                    ? "sporos"
+                : "syna";
+
+        }, true);
+    </script>
+
+
+    <!-- TRANSIÇÃO ENTRE PÁGINAS -->
+
+    <script>
+        window.addEventListener("pageswap", (event) => {
+
+            const destination =
+                event.activation?.entry?.url;
+
+            if (!event.viewTransition || !destination) {
+                return;
+            }
+
+            const path = new URL(destination).pathname;
+
+            const line =
+                /\/(syna|holos|philia|solara|sporos)\.html$/i
+                .exec(path)?.[1]?.toLowerCase();
+
+            if (!line) return;
+
+            const zoomReady = document.querySelector(
+                `.atma-transition-curtain.is-active .product-${line}`
+            );
+
+            if (zoomReady) {
+                event.stopImmediatePropagation();
+            }
+
+        }, { capture: true });
+    </script>
+
+
+    <!-- RETORNO À HOME -->
+
+    <script>
+        (() => {
+
+            const navigationEntry =
+                performance.getEntriesByType("navigation")[0];
+
+            const returningThroughHistory =
+                navigationEntry &&
+                navigationEntry.type === "back_forward";
+
+            if (
+                new URLSearchParams(
+                    window.location.search
+                ).get("wipeIn") === "1" ||
+                returningThroughHistory
+            ) {
+                document.documentElement.classList.add(
+                    "wipe-arrival"
+                );
+            }
+
+            window.addEventListener("pagereveal", (event) => {
+
+                const from =
+                    window.navigation?.activation?.from?.url;
+
+                if (!event.viewTransition || !from) {
+                    return;
+                }
+
+                const previousPath =
+                    new URL(from).pathname;
+
+                const cameFromLine =
+                    /\/(atma|holos|philia|solara|syna|sporos)\.html$/i
+                    .test(previousPath);
+
+                const isHistoryReturn =
+                    window.navigation?.activation?.navigationType
+                    === "traverse";
+
+                if (cameFromLine && isHistoryReturn) {
+
+                    event.viewTransition.types.add(
+                        "nua-return"
+                    );
+
+                    window.nuaCrossReturnActive = true;
+
+                    document.documentElement.classList.remove(
+                        "wipe-arrival",
+                        "wipe-reveal"
+                    );
+
+                } else {
+                    event.viewTransition.skipTransition();
+                }
+
+            });
+
+        })();
+    </script>
+
+</head>
+
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header class="header">
+
+        <a
+            href="#inicio"
+            class="mini-logo"
+            aria-label="NUA — início"
+        >
+            NUA
+        </a>
+
+        <nav
+            class="menu"
+            id="menu-principal"
+            aria-label="Navegação principal"
+        >
+            <a href="#produtos">PRODUTOS</a>
+            <a href="#contato">CONTATO</a>
+            <a href="#sobre">SOBRE</a>
+        </nav>
+
+        <a
+            class="account-entry"
+            href="conta.html"
+            aria-label="Abrir minha conta NUA"
+        >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="7.6" r="3.7"></circle>
+                <path d="M4.8 20v-1.4a7.2 7.2 0 0 1 14.4 0V20"></path>
+            </svg>
+
+            <span>MINHA CONTA</span>
+        </a>
+
+        <button
+            class="hamburger"
+            type="button"
+            aria-label="Abrir menu"
+            aria-controls="menu-principal"
+            aria-expanded="false"
+        >
+            <span></span>
+            <span></span>
+        </button>
+
+    </header>
+
+
+    <main>
+
+        <!-- ABERTURA COM VÍDEO -->
+
+        <section
+            class="inicio nua-hero"
+            id="inicio"
+            aria-label="Introdução à NUA CARE"
+        >
+
+            <video
+                class="nua-hero__video"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                disablepictureinpicture
+                aria-hidden="true"
+            >
+                <source
+                    src="imagens/videonua.mp4"
+                    type="video/mp4"
+                >
+            </video>
+
+            <div
+                class="nua-hero__film-shade"
+                aria-hidden="true"
+            ></div>
+
+            <div
+                class="nua-hero__film-index"
+                aria-hidden="true"
+            >
+                <span>NUA / ESTUDO EM PELÍCULA</span>
+                <span>ATMA — O DNA DA MARCA</span>
+            </div>
+
+            <div class="nua-hero__center">
+
+                <div class="nua-hero__identity">
+
+                    <img
+                        src="imagens/nualogo.png"
+                        alt="NUA"
+                        width="430"
+                        fetchpriority="high"
+                    >
+
+                    <p>CARE</p>
+
+                </div>
+
+                <h1>BEAUTY IN ITS OWN FORM.</h1>
+
+            </div>
+
+            <div class="nua-hero__footer">
+
+                <span class="nua-hero__footnote">
+                    CADA PELE, UMA HISTÓRIA.
+                </span>
+
+                <a
+                    class="scroll-indicator"
+                    href="#produtos"
+                >
+                    SCROLL TO DISCOVER
+                    <span aria-hidden="true">↓</span>
+                </a>
+
+                <button
+                    class="nua-hero__video-control"
+                    type="button"
+                    aria-label="Pausar filme"
+                >
+                    PAUSAR FILME
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- CARROSSEL DE PRODUTOS -->
+
+        <section
+            class="produtos"
+            id="produtos"
+            aria-label="Produtos NUA"
+        >
+
+            <div class="titulo-produtos">
+                <p>01 — OUR PRODUCTS</p>
+            </div>
+
+            <div
+                class="product-stage"
+                aria-label="Carrossel de produtos NUA"
+            >
+
+                <!-- SETA ESQUERDA -->
+
+                <button
+                    class="arrow arrow-left"
+                    type="button"
+                    aria-label="Produto anterior"
+                >
+                    ←
+                </button>
+
+
+                <!-- SYNA -->
+
+                <div class="product product-center product-syna">
+
+                    <a
+                        class="product-media-link"
+                        href="syna.html"
+                        aria-label="Conhecer a linha SYNA"
+                    >
+                        <img
+                            src="imagens/synamockup3.png"
+                            alt="Embalagem da linha SYNA"
+                            loading="eager"
+                            style="scale: 3.1; transform-origin: center center;"
+                        >
+
+                        <span
+                            class="product-image-fallback"
+                            aria-hidden="true"
+                        >
+                            SYNA
+                        </span>
+
+                        <span
+                            class="product-hover-label"
+                            aria-hidden="true"
+                        >
+                            SAIBA MAIS
+                        </span>
+                    </a>
+
+                    <p class="product-name">LINHA SYNA</p>
+
+                </div>
+
+
+                <!-- HOLOS -->
+
+                <div class="product product-right product-holos">
+
+                    <a
+                        class="product-media-link"
+                        href="holos.html"
+                        aria-label="Conhecer a linha HOLOS"
+                    >
+                        <img
+                            src="imagens/holoscaixa.png"
+                            alt="Embalagem da linha HOLOS"
+                            loading="lazy"
+                        >
+
+                        <span
+                            class="product-hover-label"
+                            aria-hidden="true"
+                        >
+                            SAIBA MAIS
+                        </span>
+                    </a>
+
+                    <p class="product-name">LINHA HOLOS</p>
+
+                </div>
+
+
+                <!-- SOLARA -->
+
+                <div class="product product-far-right product-solara">
+
+                    <a
+                        class="product-media-link"
+                        href="solara.html"
+                        aria-label="Conhecer a linha SOLARA"
+                    >
+                        <img
+                            src="imagens/solaramockup.png"
+                            alt="Embalagem da linha SOLARA"
+                            loading="lazy"
+                        >
+
+                        <span
+                            class="product-image-fallback"
+                            aria-hidden="true"
+                        >
+                            SOLARA
+                        </span>
+
+                        <span
+                            class="product-hover-label"
+                            aria-hidden="true"
+                        >
+                            SAIBA MAIS
+                        </span>
+                    </a>
+
+                    <p class="product-name">LINHA SOLARA</p>
+
+                </div>
+
+
+                <!-- PHILIA -->
+
+                <div class="product product-far-left product-philia">
+
+                    <a
+                        class="product-media-link"
+                        href="philia.html"
+                        aria-label="Conhecer a linha PHILIA"
+                    >
+                        <span class="philia-package philia-shine">
+
+                            <img
+                                src="imagens/philiamockup.png"
+                                alt="Embalagem da linha PHILIA"
+                                loading="lazy"
+                            >
+
+                        </span>
+
+                        <span
+                            class="product-hover-label"
+                            aria-hidden="true"
+                        >
+                            SAIBA MAIS
+                        </span>
+                    </a>
+
+                    <p class="product-name">LINHA PHILIA</p>
+
+                </div>
+
+
+                <!-- SPOROS — NOVA ESCALA -->
+
+                <div class="product product-left product-sporos">
+
+                    <a
+                        class="product-media-link"
+                        href="sporos.html"
+                        aria-label="Conhecer a linha SPOROS"
+                    >
+                        <img
+                            src="imagens/sporosmockup.png"
+                            alt="Embalagem da linha SPOROS"
+                            loading="lazy"
+                        >
+
+                        <span
+                            class="product-image-fallback"
+                            aria-hidden="true"
+                        >
+                            SPOROS
+                        </span>
+
+                        <span
+                            class="product-hover-label"
+                            aria-hidden="true"
+                        >
+                            SAIBA MAIS
+                        </span>
+                    </a>
+
+                    <p class="product-name">LINHA SPOROS</p>
+
+                </div>
+
+
+                <!-- SETA DIREITA -->
+
+                <button
+                    class="arrow arrow-right"
+                    type="button"
+                    aria-label="Próximo produto"
+                >
+                    →
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- SOBRE -->
+
+        <section class="sobre" id="sobre">
+            <p>ATMA — A ESSÊNCIA DA NUA</p>
+            <h2>BEAUTY IN ITS OWN FORM.</h2>
+        </section>
+
+
+        <!-- CONTATO -->
+
+        <section class="contato" id="contato">
+            <p>GET IN TOUCH</p>
+            <h2>Let's talk.</h2>
+        </section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT ORIGINAL -->
+
+    <script src="script.js"></script>
+    <script src="abertura.js"></script>
+
+</body>
+</html>
